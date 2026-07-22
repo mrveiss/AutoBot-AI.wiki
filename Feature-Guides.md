@@ -14,7 +14,7 @@ The chat interface is the primary way to interact with AutoBot. It supports mult
 2. Click **New Chat** in the left sidebar
 3. Type your message and press Enter
 
-AutoBot responds using the configured local LLM model. Responses stream in real-time.
+AutoBot responds using the configured model — a local model via Ollama, or an external provider routed through the LLM gateway. Responses stream in real-time.
 
 ### Attaching a Knowledge Base
 
@@ -46,6 +46,42 @@ All conversations are saved automatically. Access previous chats from the left s
 - Rename conversations
 - Delete conversations
 - Export conversation history (plain text or JSON)
+
+---
+
+## Voice Conversations
+
+Talk to AutoBot instead of typing. Voice is available as a full-screen overlay or a docked side-panel alongside the chat.
+
+1. Click the **microphone** control in the chat interface
+2. Speak your request; AutoBot transcribes it and responds
+3. Replies can be spoken back and are also shown as text in the transcript
+
+Voice uses the same agent, knowledge bases, and tools as text chat — you can switch between voice and typing at any point in a conversation.
+
+---
+
+## Browser Automation (Vision-in-the-Loop)
+
+AutoBot can drive a real Chromium browser to complete web tasks, using vision to decide each step.
+
+- The agent navigates to a page, captures what it sees, reasons over the rendered result, and chooses the next action
+- Useful for tasks that have no API — filling forms, extracting data, checking a dashboard, multi-step web flows
+- Runs in the backend browser worker; you watch progress from the UI
+
+Because the loop is vision-driven, AutoBot adapts to pages it hasn't seen before rather than following a brittle fixed script.
+
+---
+
+## Human-in-the-Loop Approvals
+
+Long-running or sensitive automations can pause and wait for a person before continuing.
+
+- An agent or workflow hits an **approval interrupt** and suspends
+- You see the proposed action and can **approve** (resume) or **reject** (stop)
+- Execution picks up exactly where it left off once approved
+
+Use approval interrupts to keep a human in control of high-impact steps — deployments, destructive commands, or anything you want to review before it runs.
 
 ---
 
@@ -139,16 +175,16 @@ All fleet operations are logged:
 
 ---
 
-## Workflow Builder
+## Visual Workflow Builder
 
-Workflows let you chain operations together into repeatable automation.
+Workflows let you chain operations together into repeatable automation, composed visually on a node-graph canvas.
 
 ### Creating a Workflow
 
 1. Go to **Workflows** in the sidebar
 2. Click **New Workflow**
-3. Add steps (chat prompt, fleet operation, knowledge base query, wait/delay)
-4. Connect steps in order
+3. Drag nodes onto the canvas (chat prompt, fleet operation, knowledge base query, wait/delay, approval interrupt)
+4. Wire the nodes together to define the flow
 5. Save and name the workflow
 
 ### Running a Workflow
@@ -167,9 +203,9 @@ Step 3: Chat — "Draft a brief status report suitable for Slack"
 
 ---
 
-## Codebase Analytics
+## Codebase Analytics *(work in progress)*
 
-Analyze code repositories for structure, risks, and dependencies — all locally.
+Analyze code repositories for structure, risks, and dependencies. This module is under active development.
 
 ### Running an Analysis
 
@@ -207,4 +243,48 @@ AutoBot can analyze images and screenshots for infrastructure troubleshooting.
 "What does this Grafana alert mean?"
 ```
 
-Vision processing is done locally — your screenshots are not sent to any external service.
+Vision runs through your configured model provider. With a local model, your screenshots never leave the host; if you have plugged in an external provider through the LLM gateway, images are sent only to that provider you configured.
+
+---
+
+## Multi-User & Access Control
+
+AutoBot is multi-user, with role-based access control (RBAC). Single-user mode has been retired.
+
+- **User management** — Admins create and manage user accounts
+- **Roles & RBAC** — Each user has a role that governs what they can see and do; permissions are enforced on every request
+- **Shared workspace** — Chats, knowledge bases, fleet, and workflows are scoped and shared according to role
+
+The first admin account is created during setup; additional users are added from the user-management area.
+
+---
+
+## Desktop / Computer Control
+
+Beyond the browser, AutoBot can drive a desktop by looking at the screen and acting on it.
+
+- Captures screenshots and locates on-screen elements (computer-vision template matching)
+- Moves the pointer, clicks, and types to operate GUI applications
+- Useful for automating tools that have neither an API nor a web interface
+
+---
+
+## Knowledge Graph
+
+In addition to RAG over documents (Knowledge Bases), AutoBot builds a **knowledge graph** of entities and the relationships between them.
+
+- Captures structured connections (who/what relates to what) rather than just text chunks
+- Lets the agent answer relationship-style questions and traverse links between items
+- Complements vector search: knowledge bases find relevant text, the graph supplies structure
+
+---
+
+## Modules
+
+AutoBot ships as a core platform plus optional modules:
+
+- **AutoBot LLC** — Work-item coordination: check out items, track status, and follow a governed task workflow
+- **Codebase Analytics** *(work in progress)* — Repository structure, risk, and dependency analysis (see the section above)
+- **Transcriber** — Turns audio into text transcripts
+
+Modules can be enabled per deployment depending on what your team needs.

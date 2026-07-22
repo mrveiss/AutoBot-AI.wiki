@@ -2,6 +2,8 @@
 
 The AutoBot backend exposes a REST API at `http://localhost/api/v1` (proxied through nginx). All endpoints require a valid JWT token except `/auth/login` and `/health`.
 
+AutoBot is **multi-user** with role-based access control (RBAC). Any provisioned user can authenticate; the caller's role determines which endpoints are permitted, and calls outside a user's role return `403`. The `admin` account in the examples below is just the first seeded user — it is not the only user.
+
 ---
 
 ## Authentication
@@ -293,6 +295,19 @@ All errors follow a consistent format:
 | 500 | Internal server error — check backend logs |
 
 ---
+
+## Additional Endpoints
+
+The endpoints above cover the core surface. The API also exposes routes for the platform's newer capabilities, including:
+
+- **User management & RBAC** — creating users and managing roles/permissions
+- **LLM gateway / providers** — configuring inference providers (local Ollama and external providers such as `claude_api`, `openrouter`) and routing/fallback
+- **Workflows** — creating and running visual workflows
+- **Approval interrupts** — approving or rejecting paused, human-in-the-loop runs
+- **Voice** and **browser automation** sessions
+- **Modules** — AutoBot LLC, Transcriber, and Codebase Analytics (WIP)
+
+Exact paths and request/response schemas for these vary by build. Use the interactive Swagger UI / OpenAPI spec below as the authoritative, always-current reference rather than hard-coding paths from this page.
 
 ## Interactive API Docs
 

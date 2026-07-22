@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-AutoBot is a microservices-based platform where a Vue.js frontend communicates with a FastAPI backend. The backend orchestrates AI inference, vector search, relational data, caching, fleet operations, and browser automation as separate concerns.
+AutoBot is a microservices-based platform where a Vue.js frontend communicates with a FastAPI backend. The backend orchestrates AI inference, vector search, relational data, caching, fleet operations, and browser automation as separate concerns. Inference is routed through an **LLM gateway** so you can choose local models, a hosted provider, or a mix — your data stays on your infrastructure either way. A **Service Lifecycle Manager (SLM)** handles deploy, operate, and scale for the platform itself.
 
 ```mermaid
 graph TB
@@ -14,7 +14,11 @@ graph TB
     PostgreSQL["PostgreSQL (Data)"]
     ChromaDB["ChromaDB (Vectors)"]
 
-    SLM["Small LLM (Ollama)"]
+    Gateway["LLM Gateway (routing/fallback)"]
+    LocalLLM["Local Inference (Ollama)"]
+    Provider["External Providers (claude_api, openrouter)"]
+
+    SLM["Service Lifecycle Manager (deploy/operate/scale)"]
 
     Ansible["Ansible (Fleet Ops)"]
     Browser["Browser Automation (Chromium)"]
@@ -25,10 +29,13 @@ graph TB
     Backend -->|Read/Write| Redis
     Backend -->|Query| PostgreSQL
     Backend -->|Vector Search| ChromaDB
-    Backend -->|Inference| SLM
+    Backend -->|Inference| Gateway
+    Gateway -->|Local| LocalLLM
+    Gateway -->|Optional provider| Provider
 
     Backend -->|Execute Playbooks| Ansible
     Backend -->|Control| Browser
+    SLM -.->|Deploy / operate / scale| Backend
 ```
 
 ---
@@ -45,7 +52,7 @@ graph TB
 ### Backend (`autobot-backend`)
 - **Framework:** FastAPI (Python)
 - **Async:** Full async/await with asyncio
-- **Auth:** JWT tokens + RBAC middleware
+- **Auth:** JWT tokens with multi-user accounts and role-based access control (RBAC) — the platform is multi-user; permissions are enforced per role on every route
 - **Key modules:**
   - `api/` — REST route handlers
   - `agents/` — AI agent loop and orchestration
@@ -65,10 +72,22 @@ graph TB
 - **Stores:** Embeddings for knowledge base documents, code, runbooks
 - **Used for:** Semantic search across all indexed content
 
-### Ollama (Small LLM)
-- **Role:** Local AI inference
+### LLM Gateway
+- **Role:** Single entry point for all model inference; routes each request to the configured backend
+- **Providers:** Local inference (Ollama) and external providers (`claude_api`, `openrouter`) — you choose per deployment
+- **Features:** Provider routing and fallback, so a request can fail over to an alternate provider
+- **Your data, your choice:** run fully local, use a hosted provider, or mix — your data stays on your infrastructure and no provider is contacted unless you configure one
+
+### Local Inference (Ollama)
+- **Role:** Local AI inference backend behind the gateway
 - **Runs:** Open-source models (Llama, Mistral, etc.) entirely on your hardware
-- **No external API calls** — all inference stays local
+- **Use when:** you want inference to stay on-box with no external calls
+
+### Service Lifecycle Manager (SLM)
+- **Role:** Deploys, operates, and scales the AutoBot platform itself
+- **Handles:** installation, upgrades/self-update, and multi-node scaling of the stack
+- **Driven by:** Ansible playbooks (e.g. the installer's `deploy-slm-manager.yml`)
+- **Note:** "SLM" always means **Service Lifecycle Manager** — it is not a language-model term
 
 ### Ansible (`autobot-infrastructure`)
 - **Role:** Fleet operations engine
@@ -76,8 +95,8 @@ graph TB
 - **Driven by:** Backend API commands triggered from chat or workflows
 
 ### Browser Worker (`autobot-browser-worker`)
-- **Role:** Browser automation via Chromium
-- **Used for:** Web scraping, screenshot capture, vision-based infrastructure troubleshooting
+- **Role:** Browser automation via Chromium with vision-in-the-loop
+- **Used for:** Automated browsing where the agent captures the page, reasons over what it sees, and drives the next action; also web scraping and screenshot-based troubleshooting
 
 ---
 
@@ -91,7 +110,7 @@ User types message
     → Backend: agent_loop receives message
     → Backend: RAG query to ChromaDB (if knowledge base attached)
     → Backend: context assembled (history + retrieved docs)
-    → Ollama: inference request
+    → LLM Gateway: inference request routed to the configured provider (local Ollama or an external provider)
     → Backend: streams response tokens back
     → Frontend: renders streaming response to user
 ```
@@ -129,9 +148,10 @@ User issues fleet command in chat
 | Relational DB | PostgreSQL 15+ |
 | Cache / Queue | Redis 7+ |
 | Vector DB | ChromaDB |
-| AI Inference | Ollama (local models) |
+| AI Inference | LLM gateway — local models via Ollama and/or external providers (claude_api, openrouter) |
 | Fleet Ops | Ansible |
-| Browser | Chromium (headless) |
+| Browser | Chromium (headless), vision-in-the-loop |
+| Platform lifecycle | Service Lifecycle Manager (SLM) — deploy / operate / scale |
 | Containers | Docker Compose |
 | Infrastructure | Ansible (deployment) |
 
@@ -142,8 +162,8 @@ User issues fleet command in chat
 - All inter-service traffic stays on the internal Docker network
 - Only ports 80/443 are exposed externally
 - JWT-based authentication with configurable expiry
-- RBAC middleware on all backend routes
-- No data leaves the host — inference, storage, and search are all local
+- Multi-user accounts with role-based access control (RBAC) enforced on all backend routes
+- **You choose where inference runs:** local-only inference keeps everything on the host, or you can plug in an external provider through the LLM gateway. Your data lives on your infrastructure; nothing is sent to a provider you did not configure
 
 ---
 

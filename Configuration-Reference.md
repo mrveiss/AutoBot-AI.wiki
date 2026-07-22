@@ -16,8 +16,10 @@ nano .env
 | `AUTOBOT_SECRET_KEY` | JWT signing key — generate with `openssl rand -hex 32` | — | Yes |
 | `AUTOBOT_ENV` | Runtime environment: `development`, `production` | `production` | No |
 | `AUTOBOT_DEBUG` | Enable debug mode and verbose logging | `false` | No |
-| `AUTOBOT_ADMIN_USERNAME` | Initial admin username | `admin` | No |
-| `AUTOBOT_ADMIN_PASSWORD` | Initial admin password — change before deploying | `changeme` | Yes |
+| `AUTOBOT_ADMIN_USERNAME` | Username for the **first** admin account seeded at startup | `admin` | No |
+| `AUTOBOT_ADMIN_PASSWORD` | Password for that first admin — change before deploying | `changeme` | Yes |
+
+> **Multi-user:** These variables only seed the initial admin. AutoBot is a multi-user platform with role-based access control (RBAC) — additional users and their roles are created and managed in-app after first login, not through environment variables. Single-user mode is retired.
 
 ---
 
@@ -57,6 +59,8 @@ nano .env
 
 ## AI / LLM Settings
 
+AutoBot routes all inference through an **LLM gateway**. You choose the backend: local inference via Ollama, an external provider, or a mix with fallback. The variables below configure local inference; provider selection and credentials are described under *LLM Gateway & Providers*.
+
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `OLLAMA_HOST` | Ollama server hostname | `autobot-ai-stack` |
@@ -66,6 +70,15 @@ nano .env
 | `LLM_CONTEXT_WINDOW` | Max context tokens | `4096` |
 | `LLM_MAX_TOKENS` | Max tokens per response | `2048` |
 | `LLM_TEMPERATURE` | Model temperature (0.0–1.0) | `0.7` |
+
+### LLM Gateway & Providers
+
+In addition to local Ollama, the gateway can route requests to external providers such as `claude_api` and `openrouter`, with fallback between them. Provider selection and API credentials are configured through the gateway's provider settings.
+
+- **Local only:** leave providers unconfigured — inference stays on the host and nothing is sent externally.
+- **External / hybrid:** configure the desired provider and its API key to enable routing and fallback.
+
+> Exact provider variable names depend on your build — check `.env.example` and the in-app model/provider settings for the authoritative list. Your data stays on your infrastructure; a provider is contacted only if you configure one.
 
 ### Supported Models
 

@@ -1,4 +1,4 @@
-> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/INSTALL.md) at `cda0e2fcd0e3`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/INSTALL.md) at `d6607461afd4`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AutoBot Installation Guide
 
@@ -8,7 +8,7 @@ AutoBot is a self-hosted AI platform you own: a small core, the **Service Lifecy
 Manager (SLM)** management layer, and modules on top. Installing AutoBot means standing
 up that stack on your own hardware. (Throughout this guide, **SLM** always means *Service
 Lifecycle Manager* — AutoBot's management layer — never "small language model." For the
-full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/docs/architecture/PLATFORM_MODEL.md).)
+full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/docs/architecture/PLATFORM_MODEL.md).)
 
 Installation uses a two-phase deployment model:
 
@@ -48,7 +48,7 @@ WSL2 with systemd enabled (`[boot] systemd=true` in `/etc/wsl.conf`). **Not supp
 **Platform nodes:** no minimum is enforced. Provisioning reaches them over SSH, and the
 backend unit sizes its own memory limits from the host's memory. A local LLM is the main
 consumer: plan memory for the models you pull, or use a cloud provider instead (see
-[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
+[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
 
 ---
 
@@ -287,8 +287,9 @@ provider in **SLM Admin > Settings > LLM**. With the `ollama` profile, Ollama st
 pull the models `docker/.env.docker` names, or the ones you set there instead:
 
 ```bash
-docker compose --env-file docker/.env.docker --env-file docker/.env.secrets exec autobot-ollama ollama pull qwen3.5:9b
-docker compose --env-file docker/.env.docker --env-file docker/.env.secrets exec autobot-ollama ollama pull nomic-embed-text:latest
+# every model docker/.env.docker names, read from the file itself (about 21 GB with the defaults)
+sed -n 's/^AUTOBOT_[A-Z_]*_MODEL=//p' docker/.env.docker | sort -u | \
+  xargs -n1 docker compose --env-file docker/.env.docker --env-file docker/.env.secrets exec -T autobot-ollama ollama pull
 ```
 
 ### Exposed Services
@@ -371,9 +372,9 @@ curl -sSk --fail -X POST https://127.0.0.1/slm/api/setup/reset -H "Authorization
 
 ### After the wizard
 
-- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/README.md#first-login).
-- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/docs/user-guide/04-troubleshooting.md).
-- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/README.md#running-autobot).
+- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/README.md#first-login).
+- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/docs/user-guide/04-troubleshooting.md).
+- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/d6607461afd4089c043b7c2d5b8ed79bca90fff0/README.md#running-autobot).
 
 ---
 

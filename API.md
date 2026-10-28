@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/751b91c2149a8e8f1cb6375cffd88d33a398536a/autobot-frontend/src/types/generated/api.ts) at `751b91c2149a`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/cda0e2fcd0e38dbb4531ac3505488be5a0ffbd04/autobot-frontend/src/types/generated/api.ts) at `cda0e2fcd0e3`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2249 paths, generated from the backend's OpenAPI schema.
+2251 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -921,6 +921,8 @@
 - `/api/embeddings/providers/{provider_name}/refresh-models`
 - `/api/embeddings/settings`
 - `/api/embeddings/status`
+- `/api/embeddings/switch`
+- `/api/embeddings/switch/status`
 
 ## /api/enterprise
 

@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/bb029bcf35fc1e21450103cddfa9a349d376248f/autobot-frontend/src/types/generated/api.ts) at `bb029bcf35fc`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/8387179aa2b8dace34004d70308a71f38c8fe15b/autobot-frontend/src/types/generated/api.ts) at `8387179aa2b8`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2251 paths, generated from the backend's OpenAPI schema.
+2263 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1580,6 +1580,18 @@
 - `/api/llc/company-os/processes/{process_key}`
 - `/api/llc/company-os/roles/{role_id}/skills`
 - `/api/llc/company-os/roles/{role_id}/skills/{grant_id}`
+- `/api/llc/company-os/workflow-plans`
+- `/api/llc/company-os/workflow-plans/{plan_key}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/by-hand-acknowledgement`
+- `/api/llc/company-os/workflow-plans/{plan_key}/gate`
+- `/api/llc/company-os/workflow-plans/{plan_key}/handoffs/{handoff_key}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/map`
+- `/api/llc/company-os/workflow-plans/{plan_key}/map/validate`
+- `/api/llc/company-os/workflow-plans/{plan_key}/one-number`
+- `/api/llc/company-os/workflow-plans/{plan_key}/revisions/{revision}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/steps/{step_key}/breakdown`
+- `/api/llc/company-os/workflow-plans/{plan_key}/steps/{step_key}/metric`
+- `/api/llc/company-os/workflow-plans/{plan_key}/sub-steps/{sub_step_key}`
 - `/api/llc/company-os/workflows`
 - `/api/llc/company-os/workflows/{workflow_id}`
 - `/api/llc/company-os/workflows/{workflow_id}/graph`

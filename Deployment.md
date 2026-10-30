@@ -1,4 +1,4 @@
-> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/INSTALL.md) at `e71921c5feee`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/INSTALL.md) at `bb5f0299e02d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AutoBot Installation Guide
 
@@ -8,7 +8,7 @@ AutoBot is a self-hosted AI platform you own: a small core, the **Service Lifecy
 Manager (SLM)** management layer, and modules on top. Installing AutoBot means standing
 up that stack on your own hardware. (Throughout this guide, **SLM** always means *Service
 Lifecycle Manager* — AutoBot's management layer — never "small language model." For the
-full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/docs/architecture/PLATFORM_MODEL.md).)
+full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/docs/architecture/PLATFORM_MODEL.md).)
 
 Installation uses a two-phase deployment model:
 
@@ -48,7 +48,7 @@ WSL2 with systemd enabled (`[boot] systemd=true` in `/etc/wsl.conf`). **Not supp
 **Platform nodes:** no minimum is enforced. Provisioning reaches them over SSH, and the
 backend unit sizes its own memory limits from the host's memory. A local LLM is the main
 consumer: plan memory for the models you pull, or use a cloud provider instead (see
-[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
+[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
 
 ---
 
@@ -166,6 +166,13 @@ Environment variables skip the matching interactive prompt:
 | `AUTOBOT_INSTALL_INTERFACE=<iface>` | Pick the network interface by name instead of the menu |
 | `OVERRIDE_IP=<ip>` | Skip IP detection and use this address |
 | `NETWORK_SUBNET=<cidr>` / `NETWORK_GATEWAY=<ip>` | Use this network instead of detecting it. The subnet is the source the firewall rules allow, so if it cannot be detected the installer stops and asks for these instead of guessing |
+
+**Headless host with more than one interface** (a Docker bridge counts): the installer cannot show its menu without a terminal, and `sudo` drops variables set before it. Pass the choice after `sudo`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mrveiss/AutoBot-AI/main/install.sh | sudo AUTOBOT_INSTALL_INTERFACE=eth0 bash
+curl -fsSL https://raw.githubusercontent.com/mrveiss/AutoBot-AI/main/install.sh | sudo bash -s -- --ip=<address>
+```
 
 ### Log Files
 
@@ -340,12 +347,13 @@ login the setup wizard launches automatically and guides you through:
 |------|--------|
 | Welcome | Overview of the setup process |
 | Add Nodes | Enter hostname/IP and SSH credentials for each fleet node |
-| Test Connections | Verify SSH connectivity to every node |
-| Enroll Agents | Install the AutoBot agent on each node |
-| Assign Roles | Choose which role(s) each node performs |
-| Provision Fleet | Run Ansible provisioning across the fleet |
-| Verify Health | Confirm all nodes and required roles are healthy |
-| Complete | Setup finished — redirects to Fleet Overview |
+| Test | Verify SSH connectivity to every node |
+| Enroll | Install the AutoBot agent on each node |
+| Roles | Choose which role(s) each node performs |
+| API Keys | Configure the secrets the fleet needs |
+| Provision | Run Ansible provisioning across the fleet |
+| Verify | Confirm all nodes and required roles are healthy |
+| Done | Setup finished — redirects to Fleet Overview |
 
 You can skip the wizard at any time and return to it later from
 **Settings > General > Launch Wizard**.
@@ -372,9 +380,9 @@ curl -sSk --fail -X POST https://127.0.0.1/slm/api/setup/reset -H "Authorization
 
 ### After the wizard
 
-- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/README.md#first-login).
-- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/docs/user-guide/04-troubleshooting.md).
-- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/e71921c5feeebc055f00d959b6cf7bd978863c47/README.md#running-autobot).
+- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/README.md#first-login).
+- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/docs/user-guide/04-troubleshooting.md).
+- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/bb5f0299e02dacbd531b46193bc8038056e5fb4a/README.md#running-autobot).
 
 ---
 

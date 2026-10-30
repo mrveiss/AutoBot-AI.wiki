@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/8387179aa2b8dace34004d70308a71f38c8fe15b/autobot-frontend/src/types/generated/api.ts) at `8387179aa2b8`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/f69c6a7d4636374c7e50dc91dfde2d5cd273a4e2/autobot-frontend/src/types/generated/api.ts) at `f69c6a7d4636`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2263 paths, generated from the backend's OpenAPI schema.
+2264 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -615,6 +615,7 @@
 - `/api/chat/sessions/{session_id}/share-link/{token}`
 - `/api/chat/sessions/{session_id}/share-links`
 - `/api/chat/sessions/{session_id}/share/preview`
+- `/api/chat/sessions/{session_id}/trace`
 - `/api/chat/sessions/{session_id}/turn/cancel`
 - `/api/chat/sessions/{session_id}/work-item`
 - `/api/chat/shared-links/admin`

@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/4e5b97957fdf0ad4e301089c4a77d9c80b9dfaeb/autobot-frontend/src/types/generated/api.ts) at `4e5b97957fdf`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/87e5871f9c613dd8700c9e0176e867017ffb9066/autobot-frontend/src/types/generated/api.ts) at `87e5871f9c61`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2264 paths, generated from the backend's OpenAPI schema.
+2269 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1583,7 +1583,12 @@
 - `/api/llc/company-os/roles/{role_id}/skills/{grant_id}`
 - `/api/llc/company-os/workflow-plans`
 - `/api/llc/company-os/workflow-plans/{plan_key}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/approval-policies`
+- `/api/llc/company-os/workflow-plans/{plan_key}/approve`
 - `/api/llc/company-os/workflow-plans/{plan_key}/by-hand-acknowledgement`
+- `/api/llc/company-os/workflow-plans/{plan_key}/convert`
+- `/api/llc/company-os/workflow-plans/{plan_key}/convert/preview`
+- `/api/llc/company-os/workflow-plans/{plan_key}/convert/retry-ai-line-proposals`
 - `/api/llc/company-os/workflow-plans/{plan_key}/gate`
 - `/api/llc/company-os/workflow-plans/{plan_key}/handoffs/{handoff_key}`
 - `/api/llc/company-os/workflow-plans/{plan_key}/map`

@@ -1,4 +1,4 @@
-> **Generated** from [`docs/user-guide/04-troubleshooting.md`](https://github.com/mrveiss/AutoBot-AI/blob/45626f45bebd3cb3610b5a7995380450c27a05a1/docs/user-guide/04-troubleshooting.md) at `45626f45bebd`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/user-guide/04-troubleshooting.md`](https://github.com/mrveiss/AutoBot-AI/blob/04c4ed79941d5efc1473d56e0d8aa26f75a74324/docs/user-guide/04-troubleshooting.md) at `04c4ed79941d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # Troubleshooting Guide
 
@@ -255,7 +255,7 @@ cp -r data/ data.backup/
 cp config/config.yaml config.backup.yaml
 
 # Reset to defaults
-sudo ./install.sh --reinstall
+sudo ./install.sh --reinstall  # keeps the existing admin password
 
 # Restore data if needed
 cp -r data.backup/* data/

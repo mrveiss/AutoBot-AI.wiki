@@ -1,4 +1,4 @@
-> **Generated** from [`docs/user-guide/04-troubleshooting.md`](https://github.com/mrveiss/AutoBot-AI/blob/a975fe87ad9e253686d5781d1f5f18e030d9602c/docs/user-guide/04-troubleshooting.md) at `a975fe87ad9e`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/user-guide/04-troubleshooting.md`](https://github.com/mrveiss/AutoBot-AI/blob/35c78b60f708b373d5ddee0f22ed95587a28c2c8/docs/user-guide/04-troubleshooting.md) at `35c78b60f708`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # Troubleshooting Guide
 
@@ -10,11 +10,8 @@
 **Symptoms**: "Permission denied" errors during setup
 **Solution**:
 ```bash
-# Make script executable
-chmod +x setup_agent.sh
-
-# Run with proper permissions
-sudo ./setup_agent.sh
+# The installer must run as root
+sudo ./install.sh
 ```
 
 #### Issue: Python version conflicts
@@ -258,7 +255,7 @@ cp -r data/ data.backup/
 cp config/config.yaml config.backup.yaml
 
 # Reset to defaults
-./setup_agent.sh --reset
+sudo ./install.sh --reinstall
 
 # Restore data if needed
 cp -r data.backup/* data/

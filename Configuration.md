@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/e8227aca962ee26531ace45f548fd22d5f187b8f/docs/developer/ENV_VARS.md) at `e8227aca962e`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/7f395206071ce84e2d685cfb9658905a71c42b34/docs/developer/ENV_VARS.md) at `7f395206071c`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -65,6 +65,7 @@ appears outside the known overlays.
 | `AUTOBOT_AUDIO_DECODE_MAX_OUTPUT_BYTES` | voice | int | `33554432` | Largest transcoded WAV, in bytes, the upload decoder will read back into memory; the file is stat-ed first and refused when over (media/audio/decode.py, #17778). |
 | `AUTOBOT_AUDIO_DECODE_MAX_SECONDS` | voice | float | `600.0` | Longest audio, in seconds, the upload decoder will transcode. ffmpeg is told to stop one second past this and anything longer is refused, so a decompression bomb cannot outlive the request timeout (media/audio/decode.py, #17778). |
 | `AUTOBOT_AUDIO_UPLOAD_MAX_BYTES` | voice | int | `52428800` | Largest audio upload, in bytes, the multimodal audio routes accept before any decode or ffmpeg work; larger bodies get HTTP 413 (media/audio/upload_limits.py, #17778). |
+| `AUTOBOT_AUDIT_DURABLE_TIMEOUT_SECONDS` | knowledge | float | `5.0` | Seconds the awaited audit insert of a knowledge-base admin or superadmin read may take before the write counts as failed and the read is refused with 503; the threat analysis and the Redis projection of that event run in the background and are not bounded by it; read by services/audit/audit.py (#19860). Range: 0.1–60.0. |
 | `AUTOBOT_AUDIT_FILING_STATUS_TTL_S` | backend | int | `2592000` | Seconds the audit worker's filing-health record survives in Redis. Refreshed on every run and at worker startup, so this only has to outlive the longest gap between runs (the claims audit is weekly); it exists so a record left by a worker that has since stopped does not keep answering for one that no longer exists (#13570). |
 | `AUTOBOT_AUDIT_MAX_DEFERRED` | backend | int | `10000` | Ceiling on audit records held in the deferred queue when the sink is unavailable. Beyond it the oldest are dropped, bounding memory rather than letting an outage grow it without limit. |
 | `AUTOBOT_BACKEND_HOST` | backend | str | `'<private-ip>'` | Hostname or IP address of the AutoBot backend service. |

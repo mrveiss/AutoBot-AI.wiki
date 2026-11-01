@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/7f395206071ce84e2d685cfb9658905a71c42b34/autobot-frontend/src/types/generated/api.ts) at `7f395206071c`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/45f10d1773b0730b81dc88854bb2e2687dd22077/autobot-frontend/src/types/generated/api.ts) at `45f10d1773b0`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2269 paths, generated from the backend's OpenAPI schema.
+2270 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1539,6 +1539,7 @@
 - `/api/llc/companies/{company_id}/agent-hires`
 - `/api/llc/companies/{company_id}/agents/search`
 - `/api/llc/companies/{company_id}/ancestry`
+- `/api/llc/companies/{company_id}/approvals/pending-count`
 - `/api/llc/companies/{company_id}/archive`
 - `/api/llc/companies/{company_id}/backlog/reorder`
 - `/api/llc/companies/{company_id}/ceo`

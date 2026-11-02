@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/655489c4e6acf0de2e0311816cd4c56bed054515/autobot-frontend/src/types/generated/api.ts) at `655489c4e6ac`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/autobot-frontend/src/types/generated/api.ts) at `6c34ee1318da`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2272 paths, generated from the backend's OpenAPI schema.
+2273 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1466,6 +1466,7 @@
 - `/api/knowledge_base/tags/{tag_name}/style`
 - `/api/knowledge_base/test_categories_main`
 - `/api/knowledge_base/upload`
+- `/api/knowledge_base/upload/limit`
 - `/api/knowledge_base/url`
 - `/api/knowledge_base/vectorization_status`
 - `/api/knowledge_base/vectorize_documents`

@@ -1,4 +1,4 @@
-> **Generated** from [`CONTRIBUTING.md`](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/CONTRIBUTING.md) at `6c34ee1318da`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`CONTRIBUTING.md`](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/CONTRIBUTING.md) at `58cbf98c437a`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # Contributing to AutoBot
 
@@ -15,7 +15,7 @@ AutoBot is a self-hosted AI platform. Contributions that make it faster, more re
 - Pick **one** clear thing to fix or improve
 - Touch the **smallest possible number of files**
 - All tests pass and CI is green
-- Fill out the [PR template](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/.github/PULL_REQUEST_TEMPLATE.md) fully
+- Fill out the [PR template](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/.github/PULL_REQUEST_TEMPLATE.md) fully
 
 These get reviewed quickly when they are clean and targeted.
 
@@ -30,7 +30,7 @@ Good candidates: bug fixes, documentation corrections, test coverage gaps, Docke
    - Clear description of what changed and why
    - Proof it works (manual testing notes, curl output, or test run)
    - All tests passing and CI green
-   - [PR template](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/.github/PULL_REQUEST_TEMPLATE.md) fully filled out
+   - [PR template](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/.github/PULL_REQUEST_TEMPLATE.md) fully filled out
 
 PRs that follow this path are **much** more likely to be accepted, even when they are large.
 
@@ -54,7 +54,7 @@ Example: `fix(chat): prevent duplicate messages on reconnect (#1234)`
 
 ### Use the PR Template
 
-Every pull request must follow [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/.github/PULL_REQUEST_TEMPLATE.md). Required sections: Thinking Path, What Changed, Verification, Risks, and Checklist.
+Every pull request must follow [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/.github/PULL_REQUEST_TEMPLATE.md). Required sections: Thinking Path, What Changed, Verification, Risks, and Checklist.
 
 ### Tests Must Pass
 
@@ -183,8 +183,7 @@ No code needed: each language is one JSON file, and every language issue is a [g
    ```
 
 2. **Translate** those keys in `autobot-frontend/src/i18n/locales/<lang>.json`. If a key is missing there, copy it from `en.json`. Keep every key name and every `{placeholder}` exactly as written, and don't edit `en.json`.
-3. **Lower your language's number** in `BASELINE` in `repo_tests/i18n_untranslated_ratchet_test.py` by the strings you translated. If the number is off, CI prints the exact one.
-4. **Open a PR** titled `i18n(<lang>): translate <section>`, with `Refs #<your language's issue>`. If another PR for the same language merged first, rebase; only the `BASELINE` line will conflict.
+3. **Open a PR** titled `i18n(<lang>): translate <section>`, with `Refs #<your language's issue>`. There is no count to update: CI compares your locale file with the base, and only fails if a string that had a translation lost it.
 
 The SLM console reuses these translations automatically (`scripts/lift_locale_translations.py`). Never edit its locale files by hand.
 

@@ -1,4 +1,4 @@
-> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/INSTALL.md) at `6c34ee1318da`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/INSTALL.md) at `58cbf98c437a`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AutoBot Installation Guide
 
@@ -8,7 +8,7 @@ AutoBot is a self-hosted AI platform you own: a small core, the **Service Lifecy
 Manager (SLM)** management layer, and modules on top. Installing AutoBot means standing
 up that stack on your own hardware. (Throughout this guide, **SLM** always means *Service
 Lifecycle Manager* — AutoBot's management layer — never "small language model." For the
-full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/docs/architecture/PLATFORM_MODEL.md).)
+full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/docs/architecture/PLATFORM_MODEL.md).)
 
 Installation uses a two-phase deployment model:
 
@@ -48,7 +48,7 @@ WSL2 with systemd enabled (`[boot] systemd=true` in `/etc/wsl.conf`). **Not supp
 **Platform nodes:** no minimum is enforced. Provisioning reaches them over SSH, and the
 backend unit sizes its own memory limits from the host's memory. A local LLM is the main
 consumer: plan memory for the models you pull, or use a cloud provider instead (see
-[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
+[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
 
 ---
 
@@ -264,6 +264,12 @@ HTTPS on another port with `AUTOBOT_DOCKER_SLM_HTTPS_PORT=<port>` (the GUI is th
 `https://localhost:<port>/slm/`). The full stack's frontend switches to TLS the same way, with
 `AUTOBOT_DOCKER_NGINX_CONF=./docker/nginx/nginx-ssl.conf`.
 
+### Upgrading a stack from before the SLM had its own Postgres
+
+Run the same `up` command. A one-time step, `autobot-slm-postgres-copy`, copies the SLM's databases out of `autobot-postgres` before the SLM starts, and leaves the originals where they are. If `autobot-postgres` isn't running it stops and says so, and the SLM waits: start it and run `up` again. After that the SLM no longer needs it to start.
+
+Keep `SLM_DB_NAME` at its current value for this first start: it names the database that gets copied. Compose backups you take yourself need to include the new `slm_postgres_data` volume.
+
 ### Full stack
 
 ```bash
@@ -380,9 +386,9 @@ curl -sSk --fail -X POST https://127.0.0.1/slm/api/setup/reset -H "Authorization
 
 ### After the wizard
 
-- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/README.md#first-login).
-- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/docs/user-guide/04-troubleshooting.md).
-- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/6c34ee1318daaab250b44fdda47fe85a7bcec97a/README.md#running-autobot).
+- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/README.md#first-login).
+- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/docs/user-guide/04-troubleshooting.md).
+- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/58cbf98c437abf573bb4384fb55d179c385f1e8d/README.md#running-autobot).
 
 ---
 

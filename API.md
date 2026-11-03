@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/6f8c8d9f82df2bbeecbc0d3778396af38cec6a06/autobot-frontend/src/types/generated/api.ts) at `6f8c8d9f82df`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/b5dd15911682f5e06a884404dd61876093eb56d6/autobot-frontend/src/types/generated/api.ts) at `b5dd15911682`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2275 paths, generated from the backend's OpenAPI schema.
+2282 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1469,6 +1469,13 @@
 - `/api/knowledge_base/test_categories_main`
 - `/api/knowledge_base/upload`
 - `/api/knowledge_base/upload/limit`
+- `/api/knowledge_base/uploads`
+- `/api/knowledge_base/uploads/expired`
+- `/api/knowledge_base/uploads/expired/{upload_id}`
+- `/api/knowledge_base/uploads/limits`
+- `/api/knowledge_base/uploads/{upload_id}`
+- `/api/knowledge_base/uploads/{upload_id}/chunks`
+- `/api/knowledge_base/uploads/{upload_id}/complete`
 - `/api/knowledge_base/url`
 - `/api/knowledge_base/vectorization_status`
 - `/api/knowledge_base/vectorize_documents`

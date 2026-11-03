@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/b5dd15911682f5e06a884404dd61876093eb56d6/autobot-frontend/src/types/generated/api.ts) at `b5dd15911682`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/6e4e33da915ee245d3860e6ce781e5ab6107eb9c/autobot-frontend/src/types/generated/api.ts) at `6e4e33da915e`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2282 paths, generated from the backend's OpenAPI schema.
+2283 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1984,6 +1984,7 @@
 
 ## /api/npu
 
+- `/api/npu/assigned-unpaired-workers`
 - `/api/npu/health`
 - `/api/npu/load-balancing`
 - `/api/npu/pool/reload`

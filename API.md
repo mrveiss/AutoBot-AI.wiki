@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/474c4b80aa59d0f69bd64bc4229d028a6d24f0d7/autobot-frontend/src/types/generated/api.ts) at `474c4b80aa59`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/582cfe994618c0aa2415c7d4f5c73d49905ba150/autobot-frontend/src/types/generated/api.ts) at `582cfe994618`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2283 paths, generated from the backend's OpenAPI schema.
+2285 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1587,6 +1587,8 @@
 - `/api/llc/companies/{company_id}/routines`
 - `/api/llc/companies/{company_id}/suspend`
 - `/api/llc/companies/{company_id}/teams`
+- `/api/llc/companies/{company_id}/teams/{team_id}`
+- `/api/llc/companies/{company_id}/teams/{team_id}/members/{user_id}`
 - `/api/llc/companies/{company_id}/tool-nodes`
 - `/api/llc/companies/{company_id}/tree`
 - `/api/llc/companies/{company_id}/work-items/executor-rollup`

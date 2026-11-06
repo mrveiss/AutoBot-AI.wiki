@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/02c53be058ba7b75cf1b96d289b3bfed0329a19d/autobot-frontend/src/types/generated/api.ts) at `02c53be058ba`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/923d6b2243aeb23a57b6e66d4b28c98969b9faea/autobot-frontend/src/types/generated/api.ts) at `923d6b2243ae`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2288 paths, generated from the backend's OpenAPI schema.
+2292 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -34,6 +34,8 @@
 - `/api/admin/access-control/endpoint/{endpoint}`
 - `/api/admin/access-control/metrics`
 - `/api/admin/access-control/user/{username}`
+- `/api/admin/env-copies-cleanup`
+- `/api/admin/env-copies-cleanup/requests`
 - `/api/admin/event-logs`
 - `/api/admin/feature-flags/endpoint/{endpoint}`
 - `/api/admin/feature-flags/enforcement-mode`
@@ -1187,6 +1189,11 @@
 - `/api/intelligent_agent/process`
 - `/api/intelligent_agent/reload`
 - `/api/intelligent_agent/system-info`
+
+## /api/internal
+
+- `/api/internal/slm/ssh-password-deletion-approvals/{approval_id}/claim`
+- `/api/internal/slm/ssh-password-deletion-proposals`
 
 ## /api/kb-librarian
 

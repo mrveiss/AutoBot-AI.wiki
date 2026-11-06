@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/923d6b2243aeb23a57b6e66d4b28c98969b9faea/autobot-frontend/src/types/generated/api.ts) at `923d6b2243ae`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/abb3d51e10b32bf9302ea0b8a3db0c88c2e4023f/autobot-frontend/src/types/generated/api.ts) at `abb3d51e10b3`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2292 paths, generated from the backend's OpenAPI schema.
+2301 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1614,13 +1614,22 @@
 - `/api/llc/company-os/workflow-plans/{plan_key}/convert`
 - `/api/llc/company-os/workflow-plans/{plan_key}/convert/preview`
 - `/api/llc/company-os/workflow-plans/{plan_key}/convert/retry-ai-line-proposals`
+- `/api/llc/company-os/workflow-plans/{plan_key}/edge-cases/{edge_case_key}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/edges`
+- `/api/llc/company-os/workflow-plans/{plan_key}/edges/{from_step}/{to_step}`
 - `/api/llc/company-os/workflow-plans/{plan_key}/gate`
 - `/api/llc/company-os/workflow-plans/{plan_key}/handoffs/{handoff_key}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/lanes`
+- `/api/llc/company-os/workflow-plans/{plan_key}/lanes/{lane_key}`
 - `/api/llc/company-os/workflow-plans/{plan_key}/map`
 - `/api/llc/company-os/workflow-plans/{plan_key}/map/validate`
 - `/api/llc/company-os/workflow-plans/{plan_key}/one-number`
+- `/api/llc/company-os/workflow-plans/{plan_key}/one-number/candidates`
 - `/api/llc/company-os/workflow-plans/{plan_key}/revisions/{revision}`
+- `/api/llc/company-os/workflow-plans/{plan_key}/steps`
+- `/api/llc/company-os/workflow-plans/{plan_key}/steps/{step_key}`
 - `/api/llc/company-os/workflow-plans/{plan_key}/steps/{step_key}/breakdown`
+- `/api/llc/company-os/workflow-plans/{plan_key}/steps/{step_key}/edge-cases`
 - `/api/llc/company-os/workflow-plans/{plan_key}/steps/{step_key}/metric`
 - `/api/llc/company-os/workflow-plans/{plan_key}/sub-steps/{sub_step_key}`
 - `/api/llc/company-os/workflows`

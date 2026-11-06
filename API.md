@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/bb1f46a78a26b1ab5c2640cef6c9e07d5d8f3572/autobot-frontend/src/types/generated/api.ts) at `bb1f46a78a26`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/02c53be058ba7b75cf1b96d289b3bfed0329a19d/autobot-frontend/src/types/generated/api.ts) at `02c53be058ba`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2287 paths, generated from the backend's OpenAPI schema.
+2288 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1583,6 +1583,7 @@
 - `/api/llc/companies/{company_id}/pm-config/test`
 - `/api/llc/companies/{company_id}/portfolios`
 - `/api/llc/companies/{company_id}/process-nodes`
+- `/api/llc/companies/{company_id}/project-backfill`
 - `/api/llc/companies/{company_id}/projects`
 - `/api/llc/companies/{company_id}/review-gate-policies`
 - `/api/llc/companies/{company_id}/review-gate-policies/{policy_id}`

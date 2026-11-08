@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/4304868fb7962890e68524b3bb0c9c88d674ab14/autobot-frontend/src/types/generated/api.ts) at `4304868fb796`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/ecdcdeda79883a22b3007ad2b4b3579177842e07/autobot-frontend/src/types/generated/api.ts) at `ecdcdeda7988`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2302 paths, generated from the backend's OpenAPI schema.
+2303 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -2603,6 +2603,7 @@
 - `/api/transcriber/recordings/{recording_id}/export`
 - `/api/transcriber/recordings/{recording_id}/kb/push`
 - `/api/transcriber/recordings/{recording_id}/kb/status`
+- `/api/transcriber/recordings/{recording_id}/progress`
 - `/api/transcriber/recordings/{recording_id}/transcript`
 - `/api/transcriber/segments/{segment_id}`
 - `/api/transcriber/segments/{segment_id}/notes`

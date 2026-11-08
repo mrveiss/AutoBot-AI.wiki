@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/ecdcdeda79883a22b3007ad2b4b3579177842e07/autobot-frontend/src/types/generated/api.ts) at `ecdcdeda7988`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/8dca1dddf411a3e4e648be04aa2adb75308c891c/autobot-frontend/src/types/generated/api.ts) at `8dca1dddf411`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2303 paths, generated from the backend's OpenAPI schema.
+2304 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1193,8 +1193,9 @@
 
 ## /api/internal
 
-- `/api/internal/slm/ssh-password-deletion-approvals/{approval_id}/claim`
-- `/api/internal/slm/ssh-password-deletion-proposals`
+- `/api/internal/slm/credential-approvals/{approval_id}/claim`
+- `/api/internal/slm/credential-approvals/{approval_id}/outcome`
+- `/api/internal/slm/credential-proposals`
 
 ## /api/kb-librarian
 

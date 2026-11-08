@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/576cf7eddb3473e7f387bf73ea76e8fbf6cb7c18/autobot-frontend/src/types/generated/api.ts) at `576cf7eddb34`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/4304868fb7962890e68524b3bb0c9c88d674ab14/autobot-frontend/src/types/generated/api.ts) at `4304868fb796`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2301 paths, generated from the backend's OpenAPI schema.
+2302 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -50,6 +50,7 @@
 - `/api/admin/orphans/repair`
 - `/api/admin/ownerless-chat-sessions`
 - `/api/admin/ownerless-chat-sessions/requests`
+- `/api/admin/person-links/push-failures`
 - `/api/admin/pricing/refresh`
 - `/api/admin/pricing/status`
 - `/api/admin/pricing/{provider}/{model}`

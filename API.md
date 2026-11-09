@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/2ef1280a47bb9df4e22052234b6dfc2b1a4958cd/autobot-frontend/src/types/generated/api.ts) at `2ef1280a47bb`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/5a78dd9a75f1ca34b61c4a61499f742019005a74/autobot-frontend/src/types/generated/api.ts) at `5a78dd9a75f1`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2305 paths, generated from the backend's OpenAPI schema.
+2307 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1719,6 +1719,8 @@
 - `/api/llc/tools/{company_id}/{tool_name}/usage`
 - `/api/llc/webhooks/github`
 - `/api/llc/work-items`
+- `/api/llc/work-items/hierarchy-rules`
+- `/api/llc/work-items/hierarchy-violations`
 - `/api/llc/work-items/suggest-ac`
 - `/api/llc/work-items/{work_item_id}`
 - `/api/llc/work-items/{work_item_id}/activity`

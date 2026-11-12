@@ -1,4 +1,4 @@
-> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/INSTALL.md) at `650d06217fb3`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`INSTALL.md`](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/INSTALL.md) at `1cae27afcc04`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AutoBot Installation Guide
 
@@ -8,7 +8,7 @@ AutoBot is a self-hosted AI platform you own: a small core, the **Service Lifecy
 Manager (SLM)** management layer, and modules on top. Installing AutoBot means standing
 up that stack on your own hardware. (Throughout this guide, **SLM** always means *Service
 Lifecycle Manager* — AutoBot's management layer — never "small language model." For the
-full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/docs/architecture/PLATFORM_MODEL.md).)
+full picture, see [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/docs/architecture/PLATFORM_MODEL.md).)
 
 Installation uses a two-phase deployment model:
 
@@ -48,7 +48,7 @@ WSL2 with systemd enabled (`[boot] systemd=true` in `/etc/wsl.conf`). **Not supp
 **Platform nodes:** no minimum is enforced. Provisioning reaches them over SSH, and the
 backend unit sizes its own memory limits from the host's memory. A local LLM is the main
 consumer: plan memory for the models you pull, or use a cloud provider instead (see
-[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
+[Choose your AI provider](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/docs/user-guide/03-configuration.md#choose-your-ai-provider)).
 
 ---
 
@@ -383,9 +383,9 @@ curl -sSk --fail -X POST https://127.0.0.1/slm/api/setup/reset -H "Authorization
 
 ### After the wizard
 
-- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/README.md#first-login).
-- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/docs/user-guide/04-troubleshooting.md).
-- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/650d06217fb3acb0c0869ffd5a12de805225b396/README.md#running-autobot).
+- **First login to the main app**, and where the chat UI is: [README: First login](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/README.md#first-login).
+- **First steps:** [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/docs/user-guide/02-quickstart.md) · **settings and the AI provider:** [Configuration](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/docs/user-guide/03-configuration.md) · **problems:** [Troubleshooting](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/docs/user-guide/04-troubleshooting.md).
+- **Upgrades, backups and recovery:** [README: Running AutoBot](https://github.com/mrveiss/AutoBot-AI/blob/1cae27afcc044f9f601e0f077489ce488ca10271/README.md#running-autobot).
 
 ---
 

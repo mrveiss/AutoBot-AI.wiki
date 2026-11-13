@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/0c1ae8a916adc4ba45f8e1fe5d35923e61231625/autobot-frontend/src/types/generated/api.ts) at `0c1ae8a916ad`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/8fd6fe568115557c64bb17b0674cf94128dc5549/autobot-frontend/src/types/generated/api.ts) at `8fd6fe568115`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2308 paths, generated from the backend's OpenAPI schema.
+2310 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -40,6 +40,8 @@
 - `/api/admin/feature-flags/endpoint/{endpoint}`
 - `/api/admin/feature-flags/enforcement-mode`
 - `/api/admin/feature-flags/status`
+- `/api/admin/knowledge-wipe`
+- `/api/admin/knowledge-wipe/requests`
 - `/api/admin/oauth-bundle-strip`
 - `/api/admin/oauth-bundle-strip/requests`
 - `/api/admin/org-tier-column`

@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/095d0e561f1fef785de15ead6327bb81bff0c10f/docs/developer/ENV_VARS.md) at `095d0e561f1f`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/470d3627d8d59287b029a189dabf9b3a03dd4752/docs/developer/ENV_VARS.md) at `470d3627d8d5`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -254,6 +254,7 @@ appears outside the known overlays.
 | `AUTOBOT_IDEMPOTENCY_TTL_SECONDS` | backend | int | `86400` | How long a completed creation stays replayable for its Idempotency-Key. Long enough to outlive any retry an agent or proxy makes, short enough that the keyspace stays bounded (autobot_shared/idempotency.py, #15778). |
 | `AUTOBOT_IDLE_NOTICE_TIMEOUT_SECONDS` | agents | float | `300.0` | Bound on `wait_for_idle()`'s one-shot subscription (#16949): how long it waits for a peer to go idle before raising `IdleWaitExpiredError` instead of waiting forever. Raising it tolerates a longer-running peer before giving up; lowering it fails a stuck wait sooner (protocols/idle_notice.py). |
 | `AUTOBOT_IMESSAGE_ENABLED` | gateway | bool | false | Opt in to the iMessage gateway adapter. Off by default: it is macOS-only and needs Full Disk Access to the Messages database. |
+| `AUTOBOT_INDEXING_ABANDON_GRACE_SECONDS` | analytics | int | `300` | Seconds past the hard timeout before a still-running indexing run reads as abandoned. Range: 30–86400. |
 | `AUTOBOT_INDEXING_HARD_TIMEOUT` | analytics | int | `1800` | Seconds a codebase indexing subprocess may run in total before it is killed. Range: 60–86400. |
 | `AUTOBOT_INDEXING_PROGRESS_TIMEOUT` | analytics | int | `300` | Seconds a codebase indexing subprocess may show no progress before it is killed. Range: 30–14400. |
 | `AUTOBOT_INDEXING_WATCHDOG_INTERVAL` | analytics | int | `30` | Seconds between the indexing watchdog's progress checks. Range: 1–300. |

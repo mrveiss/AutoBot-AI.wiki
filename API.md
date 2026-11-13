@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/7c15278205cc9520d46f9c24e9acb1301f465765/autobot-frontend/src/types/generated/api.ts) at `7c15278205cc`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/470d3627d8d59287b029a189dabf9b3a03dd4752/autobot-frontend/src/types/generated/api.ts) at `470d3627d8d5`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2310 paths, generated from the backend's OpenAPI schema.
+2311 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -311,6 +311,7 @@
 - `/api/analytics/codebase/index/current`
 - `/api/analytics/codebase/index/queue`
 - `/api/analytics/codebase/index/queue/{source_id}`
+- `/api/analytics/codebase/index/run-state`
 - `/api/analytics/codebase/index/status/{task_id}`
 - `/api/analytics/codebase/missing-endpoints`
 - `/api/analytics/codebase/orphaned-endpoints`

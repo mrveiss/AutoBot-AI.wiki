@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/18fe780f29d150738d1aebe94f869bfd5ded3bc3/docs/developer/ENV_VARS.md) at `18fe780f29d1`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/bcd41c623d4bfe3e1f02e2377ab61add972f51e0/docs/developer/ENV_VARS.md) at `bcd41c623d4b`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -466,6 +466,7 @@ appears outside the known overlays.
 | `AUTOBOT_RAG_SCORE_THRESHOLD` | rag | float | `0.3` | Minimum relevance score a knowledge-retrieval result needs to be kept (constants.rag_graph_constants.RAG_SCORE_THRESHOLD, the one default, #19354). Range: 0.0–1.0. |
 | `AUTOBOT_RANKING_ALPHA` | code_analysis | float | `1.0` | Multiplicative weight applied to the runtime_risk boost when ranking anti-pattern findings (0 disables the boost; 1.0 lets a fully-risky file double its effective score). Raising it weights runtime risk more heavily in the ranking; lowering it toward 0 weights it less (code_analysis/src/anti_pattern_detector.py). |
 | `AUTOBOT_RATE_LIMITER_FAIL_OPEN_WARN_INTERVAL` | security | float | `60.0` | Minimum seconds between fail-open warnings per rate-limiter instance (#18617). While Redis is unreachable the limiters allow requests; the warning names only the limiter scope and is emitted at most once per interval so an outage cannot flood the log. |
+| `AUTOBOT_RATE_LIMIT_LOCAL_MAX_KEYS` | rate_limit | int | `10000` | Cap on distinct keys the per-process rate-limit fallback tracks before it evicts keys whose every hit has aged out of the window (#18087). Only used while Redis is unavailable and a limiter's window_failure_policy is LOCAL; bounds memory when an outage outlasts the window. |
 | `AUTOBOT_REDIS_DB_ANALYTICS` | redis | int | *(none)* | Redis DB number for analytics data; unset uses redis-databases.yaml (#19232). Range: 0–15. |
 | `AUTOBOT_REDIS_DB_KNOWLEDGE` | redis | int | *(none)* | Redis DB number for knowledge-base vectors; unset uses redis-databases.yaml (#19232). Range: 0–15. |
 | `AUTOBOT_REDIS_DB_MAIN` | redis | int | *(none)* | Redis DB number for primary application data; unset uses redis-databases.yaml (#19232). Range: 0–15. |

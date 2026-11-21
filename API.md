@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/92f21a29c12c84dfff952c3f9bab43b9cc05e6e8/autobot-frontend/src/types/generated/api.ts) at `92f21a29c12c`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/a087eae0080766c5bf7d8414d4d8054786ceedb7/autobot-frontend/src/types/generated/api.ts) at `a087eae00807`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2312 paths, generated from the backend's OpenAPI schema.
+2314 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -61,6 +61,8 @@
 - `/api/admin/retention-settings`
 - `/api/admin/schedulers`
 - `/api/admin/schedulers/{name}`
+- `/api/admin/secret-duplicates`
+- `/api/admin/secret-duplicates/requests`
 - `/api/admin/voice/bundle/{user_id}`
 
 ## /api/advanced

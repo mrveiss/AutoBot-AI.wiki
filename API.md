@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/a087eae0080766c5bf7d8414d4d8054786ceedb7/autobot-frontend/src/types/generated/api.ts) at `a087eae00807`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/f4d52783aa341c09d4330bccad1e7185bdfe7d0a/autobot-frontend/src/types/generated/api.ts) at `f4d52783aa34`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2314 paths, generated from the backend's OpenAPI schema.
+2315 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1389,6 +1389,7 @@
 - `/api/knowledge_base/fact/{fact_key}`
 - `/api/knowledge_base/facts`
 - `/api/knowledge_base/facts/by_category`
+- `/api/knowledge_base/facts/delete-selected`
 - `/api/knowledge_base/facts/mine`
 - `/api/knowledge_base/facts/shared-with-me`
 - `/api/knowledge_base/facts/{fact_id}/auto-apply`

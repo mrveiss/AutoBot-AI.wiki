@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/23e7cd73cbee1ff12a2d157028612f34047a2aa2/autobot-frontend/src/types/generated/api.ts) at `23e7cd73cbee`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/17562e568e6372990659e07cdd1fa07c4fa75c14/autobot-frontend/src/types/generated/api.ts) at `17562e568e63`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2315 paths, generated from the backend's OpenAPI schema.
+2319 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1222,6 +1222,8 @@
 - `/api/knowledge/chroma/collections/{name}`
 - `/api/knowledge/chroma/collections/{name}/documents`
 - `/api/knowledge/chroma/collections/{name}/search`
+- `/api/knowledge/chroma/empty-collections`
+- `/api/knowledge/chroma/empty-collections/cleanup-requests`
 - `/api/knowledge/cognition-store/seed`
 - `/api/knowledge/cognition-store/status`
 - `/api/knowledge/collaboration/facts`
@@ -1357,6 +1359,8 @@
 - `/api/knowledge_base/collections/{collection_id}/bulk-delete`
 - `/api/knowledge_base/collections/{collection_id}/export`
 - `/api/knowledge_base/collections/{collection_id}/facts`
+- `/api/knowledge_base/connector_credentials/cleanup-requests`
+- `/api/knowledge_base/connector_credentials/scan`
 - `/api/knowledge_base/connector_types`
 - `/api/knowledge_base/connectors`
 - `/api/knowledge_base/connectors/health`

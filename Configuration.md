@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/3f7e3ea3cab747dd037232f8e6da03ba84829258/docs/developer/ENV_VARS.md) at `3f7e3ea3cab7`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/853cae182f5f18a997cd1e8a2fa3eae614e3e848/docs/developer/ENV_VARS.md) at `853cae182f5f`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -468,6 +468,7 @@ appears outside the known overlays.
 | `AUTOBOT_PROMETHEUS_PORT` | monitoring | str | `'9090'` | TCP port of the Prometheus instance. Also declared in ssot_config.py. |
 | `AUTOBOT_PROMETHEUS_SCRAPE_TOKEN` | security | str | `""` | Read-only bearer token Prometheus presents to /api/metrics/prometheus (#16375). Seeded by the SLM into its secret store and rendered by the deploy roles into backend.env and Prometheus' bearer_token_file. Unset refuses every scrape. |
 | `AUTOBOT_PROMETHEUS_URL` | monitoring | str | `'http://<private-ip>:9090'` | Base URL of the Prometheus metrics server. |
+| `AUTOBOT_PROOF_SCAN_MAX_CHARS` | chat_workflow | int | `200000` | Most characters of one tool step's output (or of an answer) that the answer-proof check reads for quotable values (#21976). More is read up to this size and the proof is marked partial. |
 | `AUTOBOT_PROVIDER_DEGRADATION_TTL_SECONDS` | ai | int | `300` | Seconds a provider stays marked degraded after a failure before traffic is offered to it again. |
 | `AUTOBOT_PROVIDER_KEY_HYDRATION_TIMEOUT_S` | security | int | `30` | Seconds a process waits for its one-time provider-key vault hydration before treating the vault as unreachable (#18094). On timeout every vault-resolved key is refused (fail closed); a hydration that finishes later still swaps its result in. |
 | `AUTOBOT_PROVIDER_KEY_REHYDRATE_BACKOFF_S` | security | int | `30` | First delay before a process whose provider-key vault was unreachable tries to hydrate again on a later key resolution (#18094). Doubles after each failed retry, capped at 20x this value; a successful hydration resets it. Until a retry succeeds, keys stay refused, never served from env. |

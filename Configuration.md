@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/04c936e32790b7c1b685737ba27fb6ebbf9411d3/docs/developer/ENV_VARS.md) at `04c936e32790`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/de0d09eba349c5e076d759b3f4feea1a1e8ffe38/docs/developer/ENV_VARS.md) at `de0d09eba349`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -46,6 +46,8 @@ appears, when an overlay repeats a `.env.base` key with the same value, or when 
 appears outside the known overlays.
 
 <!-- BEGIN_AUTOGEN_ENV_DOCS -->
+Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2027-03-01; before then they only warn.
+
 | Name | Component | Type | Default | Description |
 |---|---|---|---|---|
 | `AUTOBOT_A2A_CAPABILITY_TTL` | a2a | int | `300` | How long a fetched remote A2A capability descriptor is cached before the next check re-fetches it. Raising it reduces repeated cross-agent capability lookups; lowering it makes a capability change on the remote side (e.g. a tool removed) visible sooner (a2a/capability_verifier.py). |

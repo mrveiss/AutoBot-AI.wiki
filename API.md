@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/8110af697c4b4629cb1dd2285a19110080875b4d/autobot-frontend/src/types/generated/api.ts) at `8110af697c4b`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/04c936e32790b7c1b685737ba27fb6ebbf9411d3/autobot-frontend/src/types/generated/api.ts) at `04c936e32790`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2319 paths, generated from the backend's OpenAPI schema.
+2320 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -619,6 +619,7 @@
 - `/api/chat/sessions/{session_id}/activities`
 - `/api/chat/sessions/{session_id}/activities/batch`
 - `/api/chat/sessions/{session_id}/approval-categories`
+- `/api/chat/sessions/{session_id}/company`
 - `/api/chat/sessions/{session_id}/export`
 - `/api/chat/sessions/{session_id}/folder`
 - `/api/chat/sessions/{session_id}/role`

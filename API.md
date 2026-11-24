@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/5d90638fd2c69a8a7bcc46096eccfc7be20307aa/autobot-frontend/src/types/generated/api.ts) at `5d90638fd2c6`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/e93f1d71041d8022d35521086b3a00daab77f4b5/autobot-frontend/src/types/generated/api.ts) at `e93f1d71041d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2320 paths, generated from the backend's OpenAPI schema.
+2322 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -449,6 +449,8 @@
 
 - `/api/audit/cleanup`
 - `/api/audit/failures`
+- `/api/audit/integrity`
+- `/api/audit/integrity/verify`
 - `/api/audit/logs`
 - `/api/audit/operations`
 - `/api/audit/session/{session_id}`

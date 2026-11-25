@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/12cde1555634ab6ef662d504d41624e451f7e105/autobot-frontend/src/types/generated/api.ts) at `12cde1555634`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/075e1118487d13c11263c1c6c73b58a330e6a332/autobot-frontend/src/types/generated/api.ts) at `075e1118487d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2322 paths, generated from the backend's OpenAPI schema.
+2326 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1176,6 +1176,10 @@
 - `/api/integrations/github/{owner}/{repo}/pull-requests/{pull_number}/diff`
 - `/api/integrations/github/{owner}/{repo}/pull-requests/{pull_number}/reviews`
 - `/api/integrations/github/{owner}/{repo}/tree/{tree_sha}`
+- `/api/integrations/microsoft365/folders`
+- `/api/integrations/microsoft365/messages`
+- `/api/integrations/microsoft365/messages/search`
+- `/api/integrations/microsoft365/test-connection`
 - `/api/integrations/monitoring/providers`
 - `/api/integrations/monitoring/test-connection`
 - `/api/integrations/monitoring/{provider}/alerts`

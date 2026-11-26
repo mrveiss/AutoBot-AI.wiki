@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/a7554bcbfb0a07e875f526d97c19ad82873f90ec/autobot-frontend/src/types/generated/api.ts) at `a7554bcbfb0a`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/6ae58b153640dc256c3cb949e70ee11dcc1dd77c/autobot-frontend/src/types/generated/api.ts) at `6ae58b153640`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2326 paths, generated from the backend's OpenAPI schema.
+2327 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -2793,6 +2793,7 @@
 
 ## /api/vnc-proxy
 
+- `/api/vnc-proxy/desktop/endpoint`
 - `/api/vnc-proxy/{vnc_type}/control/acquire`
 - `/api/vnc-proxy/{vnc_type}/control/release`
 - `/api/vnc-proxy/{vnc_type}/control/status`

@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/a2b38a5adc5ea5271374f3c3bb27eb7f4c84c5b7/autobot-frontend/src/types/generated/api.ts) at `a2b38a5adc5e`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/cdf152810c76a0ab957b94d34a01376967e96c0b/autobot-frontend/src/types/generated/api.ts) at `cdf152810c76`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2331 paths, generated from the backend's OpenAPI schema.
+2332 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -2901,6 +2901,10 @@
 - `/api/workflow-export/share/{share_id}/clone`
 - `/api/workflow-export/shares`
 - `/api/workflow-export/validate`
+
+## /api/workflow-permissions
+
+- `/api/workflow-permissions/subject-remap-requests`
 
 ## /api/workflow-secrets
 

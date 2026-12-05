@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/6388cf2c7d5ad308f3034de7cb58f7f4da237f39/docs/developer/ENV_VARS.md) at `6388cf2c7d5a`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/672f39a656104f628dae7644dc58f9a43bafec1e/docs/developer/ENV_VARS.md) at `672f39a65610`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 

@@ -1,13 +1,14 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/37e57a9638fa46c81c3d9e5c2fafc55ded9ced37/docs/developer/ENV_VARS.md) at `37e57a9638fa`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/7a0f5f224a1d170971a53d25f3cf9a2f408cf05c/docs/developer/ENV_VARS.md) at `7a0f5f224a1d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
-> **Tracking:** [#16317](https://github.com/mrveiss/AutoBot-AI/issues/16317). The table below is generated
-> from the registry, so don't edit it by hand.
+> **Tracking:** [#16317](https://github.com/mrveiss/AutoBot-AI/issues/16317),
+> [#19674](https://github.com/mrveiss/AutoBot-AI/issues/19674).
+> The variable table is generated from the registry at docs build and is not committed.
 
 Every `AUTOBOT_*` environment variable must be registered before code reads it. The pre-commit hook
 `env-vars-documented` (`pipeline-scripts/check_env_var_registry.py`) enforces that, and it fails when the
-table below no longer matches the registry. `code-quality.yml` runs the same check over the whole tree.
+generator cannot render the registry or a table row is committed back into this file. `code-quality.yml` runs the same check over the whole tree.
 
 To add a variable:
 
@@ -15,11 +16,9 @@ To add a variable:
    `autobot_shared/env_registry_<component>.py`. If the component has none, create one and import it from
    `autobot_shared/env_registry.py` alongside the other `env_registry_*` imports. `env_registry.py` itself
    is at its size ceiling.
-2. Run `python3 pipeline-scripts/generate_env_docs.py` to regenerate the table.
-3. Stage the registry module and this file.
+2. Stage the registry module. This file needs no edit: the table is built from the registry.
 
-The table has no count line, and its rows are sorted by name. So two PRs that each add a variable only
-conflict when their rows sort next to each other.
+The generated table has no count line, and its rows are sorted by name.
 
 ## Env-file family
 

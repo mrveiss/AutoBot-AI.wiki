@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/b5aa039b8e27fe2c1063fcc78c1ad194d67913ef/autobot-frontend/src/types/generated/api.ts) at `b5aa039b8e27`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/f792025cf938d8e2ffbc3c42f6dd6544ef0c0be9/autobot-frontend/src/types/generated/api.ts) at `f792025cf938`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2325 paths, generated from the backend's OpenAPI schema.
+2327 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -499,6 +499,7 @@
 - `/api/batch-jobs/templates/`
 - `/api/batch-jobs/templates/{template_id}`
 - `/api/batch-jobs/{job_id}`
+- `/api/batch-jobs/{job_id}/cancel`
 - `/api/batch-jobs/{job_id}/logs`
 - `/api/batch-jobs/{job_id}/run`
 
@@ -1394,6 +1395,7 @@
 - `/api/knowledge_base/docs/stats`
 - `/api/knowledge_base/docs/watcher/control`
 - `/api/knowledge_base/docs/watcher/status`
+- `/api/knowledge_base/documents/{document_id}/similar`
 - `/api/knowledge_base/entries`
 - `/api/knowledge_base/expand_query`
 - `/api/knowledge_base/export`

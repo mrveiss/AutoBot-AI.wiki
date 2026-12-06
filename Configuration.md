@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/f792025cf938d8e2ffbc3c42f6dd6544ef0c0be9/docs/developer/ENV_VARS.md) at `f792025cf938`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/3e06fbc5de4f3cb7055e8bccc54ee0867ec763e7/docs/developer/ENV_VARS.md) at `3e06fbc5de4f`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -276,6 +276,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_GENERATION_CONNECT_TIMEOUT_S` | ai | float | `10.0` | Seconds to establish the connection for an image/video generation call; the pooled default is 5s (autobot_shared/generation_http_timeouts.py, #12979). |
 | `AUTOBOT_GENERATION_POLL_TIMEOUT_S` | ai | float | `30.0` | Seconds a generation status poll or enqueue-only submit may take, as both total and read timeout. Lowering it fails a wedged poll sooner (autobot_shared/generation_http_timeouts.py, #12979). |
 | `AUTOBOT_GENERATION_REQUEST_TIMEOUT_S` | ai | float | `300.0` | Seconds a synchronous image/video generation call may run, applied as both the total and the read timeout. The pooled HTTP client's default (30s total, 10s read) is too short for a provider that holds the connection silent while it renders; 300s matches the pre-pooling behaviour (autobot_shared/generation_http_timeouts.py, #12979). |
+| `AUTOBOT_GITHUB_API_TRANSIENT_BACKOFF_SECONDS` | tooling | float | `1.0` | Seconds the GitHub client waits before its first transient-failure retry; each later retry doubles the wait, capped at 30 seconds (pipeline-scripts/github_api.py, #22800). Clamped to 0..30. Range: 0–30. |
+| `AUTOBOT_GITHUB_API_TRANSIENT_RETRIES` | tooling | int | `3` | How many times the one GitHub client for the CI pipeline scripts retries a transient 502, 503 or 504, or a transport failure with no answer, on an idempotent request before returning the last answer (pipeline-scripts/github_api.py, #22800). Clamped to 0..10; 0 disables the retry. Range: 0–10. |
 | `AUTOBOT_GIT_BRANCH` | system | str | `'main'` | Git branch that the running instance was built from. |
 | `AUTOBOT_GIT_PROBE_TIMEOUT_SECONDS` | backend | int | `30` | Seconds a git subprocess started through autobot_shared.git_probe may run before it is abandoned, so a probe cannot hang on a lock or a prompt (#15783). |
 | `AUTOBOT_GPU_PROBE_TIMEOUT_S` | slm | float | `5.0` | Seconds a GPU vendor tool (nvidia-smi, rocm-smi) may run before the probe gives up. Read by autobot_shared.gpu_telemetry for the SLM agent's heartbeat GPU telemetry (#16280). Range: 0.5–60.0. |

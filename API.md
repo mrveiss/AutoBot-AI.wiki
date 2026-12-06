@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/050c770fe82cd9b617821de1911f29a9c78d9cd1/autobot-frontend/src/types/generated/api.ts) at `050c770fe82c`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/24d0425a8a3549abf1b63164f4834d54dec0960d/autobot-frontend/src/types/generated/api.ts) at `24d0425a8a35`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2332 paths, generated from the backend's OpenAPI schema.
+2325 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -256,17 +256,10 @@
 - `/api/analytics/bug-prediction/tasks/clear-stuck`
 - `/api/analytics/bug-prediction/trends`
 - `/api/analytics/code/analyze/communication-chains`
-- `/api/analytics/code/code/analyze/communication-chains`
-- `/api/analytics/code/code/communication-chains`
-- `/api/analytics/code/code/index`
-- `/api/analytics/code/code/metrics/quality-score`
-- `/api/analytics/code/code/quality-metrics`
-- `/api/analytics/code/code/status`
 - `/api/analytics/code/communication-chains`
 - `/api/analytics/code/index`
 - `/api/analytics/code/metrics/quality-score`
 - `/api/analytics/code/quality-metrics`
-- `/api/analytics/code/quality/assessment`
 - `/api/analytics/code/status`
 - `/api/analytics/codebase/analytics/call-graph`
 - `/api/analytics/codebase/analytics/charts`

@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/5f7aafab8fc1afe0f3e5cc74910e0fee258d2060/docs/developer/ENV_VARS.md) at `5f7aafab8fc1`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/d53ca731751fc20cb2777b47ba80ff354ae958db/docs/developer/ENV_VARS.md) at `d53ca731751f`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -755,7 +755,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `NPU_WORKER_PORT` | npu | int | `8081` | Port the NPU worker listens on (worker) and that `autobot doctor` probes. AUTOBOT_NPU_WORKER_PORT is the ssot alias and wins in doctor; this bare name is still honoured so existing deployments keep working. |
 | `OPENAI_API_KEY` | image_generation | str | *(none)* | OpenAI image API key for the image-generation plugin. Environment fallback only: credentials belong in the secrets service. |
 | `PR_CONFLICT_GATE_BACKOFF_SECONDS` | backend | float | `5.0` | Initial seconds the PR merge-conflict gate waits between reads of an unknown mergeable state; doubles each retry, clamped to 0..60 (#19769). |
-| `PR_CONFLICT_GATE_MAX_ATTEMPTS` | backend | int | `6` | How many times the PR merge-conflict gate reads a PR whose mergeable state GitHub reports as unknown before reporting it pending; clamped to 1..10 (#19769). |
+| `PR_CONFLICT_GATE_MAX_ATTEMPTS` | backend | int | `8` | How many times the PR merge-conflict gate reads a PR whose mergeable state GitHub reports as unknown before reporting it pending; clamped to 1..10 (#19769). |
+| `PR_CONFLICT_GATE_RUN_BUDGET_SECONDS` | backend | float | `720.0` | Wall-clock seconds one PR merge-conflict gate run may take, from before the PR listing to the last status; clamped to 60..780 to stay inside the job's 900 s timeout (#20573). |
 | `SLM_ADMIN_PASSWORD` | slm | str | `""` | SLM admin password, the one name for it (#19318). Its home is SLM_ADMIN_PASSWORD in slm-secrets.env (install.sh or the slm_manager role generates it). Empty means the SLM creates the admin with a random password and never resets an existing one. No default password. AUTOBOT_SLM_ADMIN_PASSWORD is a deprecated alias that only install.sh and the shared ansible reader honour. |
 | `SLM_ADMIN_PASSWORD_FILE` | slm | str | `""` | Path to a file holding the SLM admin password (the hardened compose overlay's mounted secret). Seeds a fresh install only; an existing admin keeps its stored password (#19368). Set but unreadable or empty stops the first start with an error. |
 | `SLM_AUTH_LOOKUP_CACHE_TTL` | slm | float | `60.0` | Seconds an SLM process reuses its resolved API-key hashing setting (#19120); other workers follow within it. |

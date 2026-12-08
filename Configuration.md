@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/e996caebd7bb72d7c2f253b4eb314ddce7e39ede/docs/developer/ENV_VARS.md) at `e996caebd7bb`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/64b2fa0fd594f7d86668cd9e2e7eb8783ef083c4/docs/developer/ENV_VARS.md) at `64b2fa0fd594`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -434,6 +434,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_MESH_REEMBED_MAX_ATTEMPTS` | mesh | int | `3` | Attempts per mesh:reembed_queue item before it is moved to the mesh:reembed_dead dead-letter list. Range: 1–20. |
 | `AUTOBOT_MIGRATION_BACKFILL_BATCH_SIZE` | backend | int | `1000` | Rows per statement when a migration backfills a column in chunks. An unbounded UPDATE holds locks for its whole duration and can exceed the bind-parameter limit, stopping a rolling update mid-flight (migrations/templates/chunked_backfill.py, #15776). |
 | `AUTOBOT_MIGRATION_CONNECT_TIMEOUT_SECONDS` | postgres | int | `10` | Seconds the SLM migration runner waits to connect to PostgreSQL before it reports failure (#18056). |
+| `AUTOBOT_MODEL_LIST_CACHE_TTL_SECONDS` | analytics | int | `60` | Seconds the model manager keeps the merged provider model list in Redis; short so a model an account gains or loses shows up quickly (services/model_manager_service.py, #22896). Range: 1–86400. |
 | `AUTOBOT_MODEL_PULL_TIMEOUT_SECONDS` | analytics | float | `1800.0` | Seconds one `ollama pull` may run in the model optimizer before it is reported timed out (#18056). |
 | `AUTOBOT_MULTIMODAL_VOICE_CONFIDENCE_THRESHOLD` | voice | float | `0.7` | Fallback confidence threshold for VoiceProcessor when the multimodal.voice config section omits it (#13207). Range: 0.0–1.0. |
 | `AUTOBOT_MULTIMODAL_VOICE_PROCESSING_TIMEOUT` | voice | int | `30` | Fallback processing timeout in seconds for VoiceProcessor when the multimodal.voice config section omits it (#13207). |

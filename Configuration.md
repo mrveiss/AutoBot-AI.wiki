@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/dcab35e50ccc6ad009d3e5a5fc504f916979fbe5/docs/developer/ENV_VARS.md) at `dcab35e50ccc`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/0546e8a4efc467b0e266c3ccab3edf89ed33064e/docs/developer/ENV_VARS.md) at `0546e8a4efc4`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -113,6 +113,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_CALL_GRAPH_SCAN_BUDGET_SECONDS` | analytics | float | `30.0` | Seconds the call-graph AST scan may run before it stops and reports the scope it covered. Default 30 -- half the tightest /api/ proxy_read_timeout the repo ships (60s in the container config and user template; 300s from the bare-metal installer), because a scan that outlives the gateway returns 504 to the browser while the backend keeps working, so the route's own files_scanned/files_total/truncated reporting never reaches the client. Non-positive means unbounded, which is the pre-#17651 behaviour. |
 | `AUTOBOT_CALL_GRAPH_SUMMARY_TTL` | analytics | int | `2592000` | Seconds the persisted per-source call-graph summary (#20945) is kept after the last build. Unlike the 5-minute call-graph cache it outlives it, so the knowledge graph can report a codebase's size without rebuilding the graph; a rebuild overwrites it. Clamped to 3600-7776000. Range: 3600–7776000. |
 | `AUTOBOT_CAPABILITY_AUDIT_SCHEDULE` | orchestrator | str | `'40 3 * * *'` | 5-field cron ('m h dom mon dow') for the daily agent capability-manifest consistency audit (#22271). Findings are logged and returned as the task result. Default daily at 03:40 UTC. A malformed value falls back to the daily 03:00 UTC schedule with a warning. |
+| `AUTOBOT_CATEGORY_STALE_IDS_PER_PROPOSAL` | knowledge | int | `200` | Stale category-membership ids carried by one cleanup proposal; a larger sweep is split across proposals (services/category_stale_ids_proposals.py, #22223). Range: 1–5000. |
+| `AUTOBOT_CATEGORY_STALE_SWEEP_BATCH` | knowledge | int | `500` | Category-membership ids checked against the durable fact store per query during the stale-id sweep (knowledge/category_stale_ids.py, #22223). Range: 1–10000. |
 | `AUTOBOT_CHANNEL_SEQ_KEY_PREFIX` | events | str | `'autobot:events:seq:'` | Redis key prefix for per-channel live-event sequence counters. |
 | `AUTOBOT_CHANNEL_STREAM_KEY_PREFIX` | events | str | `'autobot:events:channel:'` | Redis key prefix for per-channel live-event replay streams. |
 | `AUTOBOT_CHANNEL_STREAM_MAX_ENTRIES` | events | int | `1000` | Events retained per channel for reconnect replay. A client whose last_event_id has fallen outside this window is told to resync rather than handed a partial history. Range: 1–1000000. |

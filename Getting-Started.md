@@ -1,16 +1,16 @@
-> **Generated** from [`docs/user/getting-started.md`](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/docs/user/getting-started.md) at `b7320be73f4a`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/user/getting-started.md`](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/docs/user/getting-started.md) at `66b09d79e752`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # Getting Started with AutoBot
 
-The canonical getting-started guide is [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/INSTALL.md). It holds the
-requirements table ([Requirements](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/INSTALL.md#requirements)), the one-line installer,
+The canonical getting-started guide is [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/INSTALL.md). It holds the
+requirements table ([Requirements](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/INSTALL.md#requirements)), the one-line installer,
 the Docker quickstart and the Setup Wizard. This page does not repeat them.
 
 - **Dedicated Ubuntu host:** the one-line installer, see
-  [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/INSTALL.md#quick-start).
-- **Anything else:** Docker, see [Docker Deployment](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/INSTALL.md#docker-deployment).
-- **README overview:** [README Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/README.md#quick-start), including
-  [First login](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/README.md#first-login).
+  [Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/INSTALL.md#quick-start).
+- **Anything else:** Docker, see [Docker Deployment](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/INSTALL.md#docker-deployment).
+- **README overview:** [README Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/README.md#quick-start), including
+  [First login](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/README.md#first-login).
 
 ## What is AutoBot?
 
@@ -22,7 +22,7 @@ AutoBot is a self-hosted AI platform. It provides:
   conversations.
 - **Workflow Automation** -- build visual workflows that automate repetitive
   tasks. Workflows live inside a Company OS company, see the
-  [Workflows guide](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/docs/user/guides/workflows.md).
+  [Workflows guide](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/docs/user/guides/workflows.md).
 - **Analytics** -- view codebase analytics, conversation insights, and more.
 
 ## After You Log In
@@ -32,11 +32,11 @@ The header navigation holds **Home**, **Chat**, **Knowledge**, **Company OS** an
 
 To check that everything works, open **Chat**, type a greeting such as "Hello, AutoBot!"
 and press **Enter**. If you receive a reply, a model is connected. If not, see the LLM step
-in the [README Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/README.md#quick-start): in Docker the bundled model server
+in the [README Quick Start](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/README.md#quick-start): in Docker the bundled model server
 only starts with `--profile ollama`.
 
 ## Next Steps
 
-- [Quick Start: Your First Conversation](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/docs/user/quick-start-chat.md)
-- [Quick Start: Knowledge Base](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/docs/user/quick-start-knowledge.md)
-- [Full User Guide Index](https://github.com/mrveiss/AutoBot-AI/blob/b7320be73f4ade284c6500ef0ff43415d757a99f/docs/user/README.md)
+- [Quick Start: Your First Conversation](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/docs/user/quick-start-chat.md)
+- [Quick Start: Knowledge Base](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/docs/user/quick-start-knowledge.md)
+- [Full User Guide Index](https://github.com/mrveiss/AutoBot-AI/blob/66b09d79e752ed0037e153b5e8b65b33d9fdb8c6/docs/user/README.md)

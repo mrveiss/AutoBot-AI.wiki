@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/cfe2e674dbb88a70047d68df5b885613002a53ff/autobot-frontend/src/types/generated/api.ts) at `cfe2e674dbb8`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/9e7bd120f0dbcc036d4c0b87e291cd4a4b8d54fb/autobot-frontend/src/types/generated/api.ts) at `9e7bd120f0db`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2329 paths, generated from the backend's OpenAPI schema.
+2331 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1212,6 +1212,8 @@
 - `/api/internal/slm/credential-approvals/{approval_id}/claim`
 - `/api/internal/slm/credential-approvals/{approval_id}/outcome`
 - `/api/internal/slm/credential-proposals`
+- `/api/internal/slm/legacy-email-approvals/{approval_id}`
+- `/api/internal/slm/legacy-email-approvals/{approval_id}/claim`
 - `/api/internal/slm/stale-file-approvals/{approval_id}/claim`
 - `/api/internal/slm/stale-file-proposals`
 

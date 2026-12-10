@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/2db1f636a54df4ccccab09cd0e545daa1b499688/docs/developer/ENV_VARS.md) at `2db1f636a54d`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/8f5296a164fc0720b5e9541f093a34207cb62dab/docs/developer/ENV_VARS.md) at `8f5296a164fc`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -775,6 +775,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `SLM_COMPOSE_NODES` | slm | str | `""` | Surface each compose container as an SLM fleet node (#9761). Unset follows the deployment mode: on for docker_local (the compose stack, or a dev checkout run inside a container), off on a bare-metal/VM fleet and a host dev checkout; true\|false overrides, a blank or unrecognised value is warned about and treated as unset. The one default is autobot-slm-backend/config.py Settings.compose_nodes_enabled (#19323); docker-compose.yml passes the name through only. |
 | `SLM_DB_NAME` | postgres | str | `'slm'` | SLM control-plane database name; compose has its own default (see postgres_identity). |
 | `SLM_ENCRYPTION_KEY` | slm | str | `""` | Key for SLM data-at-rest encryption. Empty and unset are equivalent (not configured). |
+| `SLM_FRONTEND_PUBLISH_LOCK_WAIT_SECONDS` | slm | int | `900` | Seconds a staged frontend publish waits for another publish of the same frontend root to release its lock before it fails, leaving `current` untouched. Read by services/slm_frontend_build.py, build-publish-slm-frontend.sh and roles/_shared/tasks/build_publish_slm_frontend.yml (#22819). Range: 1–3600. |
 | `SLM_HMAC_API_KEY_SECRET` | slm | str | `""` | One-time import source for the API-key pepper (#16299, #19120). The pepper lives in the SLM secrets store (secret slm_hmac_api_key_secret); this value is imported into it when the store has none. No default: with neither set, creating a key fails closed. |
 | `SLM_NODE_ID` | slm | str | *(none)* | This node's own SLM agent id, set per host by slm-agent.service (slm/agent/agent.py also accepts --node-id); the agent refuses to start without one, so there is no default. Deprecated as the SLM manager's id (#19322): that is AUTOBOT_SLM_NODE_ID (MiscConfig.slm_node_id); the backend still honours this name when that one is unset. |
 | `SLM_POSTGRES_USER` | postgres | str | `'slm_app'` | The SLM's login role; on compose a non-default role must already exist (#19408). |

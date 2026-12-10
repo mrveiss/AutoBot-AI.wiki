@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/9e7bd120f0dbcc036d4c0b87e291cd4a4b8d54fb/docs/developer/ENV_VARS.md) at `9e7bd120f0db`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/bda3b3447cab1e8f8b07fbdb990511698385d5bf/docs/developer/ENV_VARS.md) at `bda3b3447cab`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -386,7 +386,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_LLM_QUOTA_HEADROOM_TTL_SECONDS` | ai | int | `3600` | Seconds a recorded provider rate-limit headroom reading stays valid before it expires. |
 | `AUTOBOT_LLM_QUOTA_HOLD_DEFAULT_SECONDS` | ai | int | `3600` | How long a model stays held out after a plan/quota/billing failure when the provider did not say when it resets (llm_shared/failover_policy.py, #19753). A transient provider error is skipped for AUTOBOT_PROVIDER_DEGRADATION_TTL_SECONDS instead. Range: 1–604800. |
 | `AUTOBOT_LLM_QUOTA_HOLD_MAX_SECONDS` | ai | int | `86400` | Upper bound on a quota hold, including a reset time the provider stated, so a bogus reset cannot park a model forever (llm_shared/failover_policy.py, #19753). Range: 1–2592000. |
-| `AUTOBOT_LLM_SPEND_RECORD_TIMEOUT_SECONDS` | ai | float | `10.0` | How long an ended LLM stream waits for its spend record to be stored before letting go (services/llm_usage_recording.py, #16924). The record keeps running in the background past this, and a failure is still logged; only the wait is bounded. Range: 0.1–120.0. |
+| `AUTOBOT_LLM_SPEND_RECORD_TIMEOUT_SECONDS` | ai | float | `10.0` | How long a caller waits for an LLM call's spend record to be stored before letting go: an ended stream (services/llm_usage_recording.py, #16924) and a direct provider call (autobot_shared/spend_recording.py report_spend, #20482). The record keeps running in the background past this and a failure is still logged; only the wait is bounded. A recorder that never returns is cancelled at six times this and logged as lost spend. Range: 0.1–120.0. |
 | `AUTOBOT_LLM_TASK_MAX_TOKENS_CAP` | ai | int | `4096` | Ceiling on the max_tokens an llm_chat_completion task payload may request (task_handlers/llm_handlers.py, #19649); a larger request is capped, not refused. Range: 1–1000000. |
 | `AUTOBOT_LLM_TOKEN_BUDGET_PER_RUN` | ai | int | `0` | Cumulative token ceiling (input plus output) for one run. Zero disables the gate, which is the shipped default (#11541). |
 | `AUTOBOT_LLM_TOKEN_BUDGET_TTL_SECONDS` | ai | int | `86400` | Seconds a run's cumulative token counter survives in Redis, bounding memory for abandoned sessions. Refreshed on every increment. |

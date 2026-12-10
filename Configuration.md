@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/47d6b3698b2c9c48a074321df16699107325a035/docs/developer/ENV_VARS.md) at `47d6b3698b2c`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/a5ca51fa74e8961988ac5c1bc73fd0c7f31f2533/docs/developer/ENV_VARS.md) at `a5ca51fa74e8`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -441,6 +441,9 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_MESH_REEMBED_MAX_ATTEMPTS` | mesh | int | `3` | Attempts per mesh:reembed_queue item before it is moved to the mesh:reembed_dead dead-letter list. Range: 1–20. |
 | `AUTOBOT_MIGRATION_BACKFILL_BATCH_SIZE` | backend | int | `1000` | Rows per statement when a migration backfills a column in chunks. An unbounded UPDATE holds locks for its whole duration and can exceed the bind-parameter limit, stopping a rolling update mid-flight (migrations/templates/chunked_backfill.py, #15776). |
 | `AUTOBOT_MIGRATION_CONNECT_TIMEOUT_SECONDS` | postgres | int | `10` | Seconds the SLM migration runner waits to connect to PostgreSQL before it reports failure (#18056). |
+| `AUTOBOT_MINIFIED_MAX_WHITESPACE_RATIO` | analytics | float | `0.1` | Fraction of whitespace above which a long context is hand-written, not minified, so the auto-tools sanitizers still scan it (#19046). A malformed value falls back to the default; clamped to 0..1. Range: 0.0–1.0. |
+| `AUTOBOT_MINIFIED_MIN_COMMAS` | analytics | int | `10` | Commas a line longer than AUTOBOT_MINIFIED_MIN_LENGTH must exceed to count as minified (#19046). Alternatively that long line counts as minified when it contains a dotted identifier chain such as a.b.c, regardless of its commas. A malformed value falls back to the default; minimum 0. Range: 0–None. |
+| `AUTOBOT_MINIFIED_MIN_LENGTH` | analytics | int | `200` | Characters a single line must exceed before the auto-tools sanitizers consider its context minified third-party code (#19046). Beyond the length, the line must also hold more than AUTOBOT_MINIFIED_MIN_COMMAS commas OR contain a dotted identifier chain such as a.b.c; then the match is skipped. A malformed value falls back to the default; minimum 1. Range: 1–None. |
 | `AUTOBOT_MODEL_LIST_CACHE_TTL_SECONDS` | analytics | int | `60` | Seconds the model manager keeps the merged provider model list in Redis; short so a model an account gains or loses shows up quickly (services/model_manager_service.py, #22896). Range: 1–86400. |
 | `AUTOBOT_MODEL_PULL_TIMEOUT_SECONDS` | analytics | float | `1800.0` | Seconds one `ollama pull` may run in the model optimizer before it is reported timed out (#18056). |
 | `AUTOBOT_MULTIMODAL_VOICE_CONFIDENCE_THRESHOLD` | voice | float | `0.7` | Fallback confidence threshold for VoiceProcessor when the multimodal.voice config section omits it (#13207). Range: 0.0–1.0. |

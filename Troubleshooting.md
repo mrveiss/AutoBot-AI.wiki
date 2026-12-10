@@ -1,4 +1,4 @@
-> **Generated** from [`docs/user-guide/04-troubleshooting.md`](https://github.com/mrveiss/AutoBot-AI/blob/6c621fb490cfd48b0a34b12f5f1099db6bc6586a/docs/user-guide/04-troubleshooting.md) at `6c621fb490cf`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/user-guide/04-troubleshooting.md`](https://github.com/mrveiss/AutoBot-AI/blob/eda1eb163869047292e03ee2dbf63e00f3038145/docs/user-guide/04-troubleshooting.md) at `eda1eb163869`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # Troubleshooting Guide
 

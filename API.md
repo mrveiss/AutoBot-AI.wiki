@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/6b965d1af25a120ec637d3bcf9572603cc4100c3/autobot-frontend/src/types/generated/api.ts) at `6b965d1af25a`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/2f7b56a14272d78259755d15101d3bf97748e69c/autobot-frontend/src/types/generated/api.ts) at `2f7b56a14272`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2331 paths, generated from the backend's OpenAPI schema.
+2335 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -704,13 +704,16 @@
 
 ## /api/code-intelligence
 
+- `/api/code-intelligence/analysis/{analysis_id}`
 - `/api/code-intelligence/analyze`
+- `/api/code-intelligence/compare`
 - `/api/code-intelligence/evolution/analyze`
 - `/api/code-intelligence/evolution/patterns`
 - `/api/code-intelligence/evolution/refactorings`
 - `/api/code-intelligence/evolution/report`
 - `/api/code-intelligence/evolution/timeline`
 - `/api/code-intelligence/health-score`
+- `/api/code-intelligence/history`
 - `/api/code-intelligence/merge-conflicts/analyze`
 - `/api/code-intelligence/merge-conflicts/analyze-repository`
 - `/api/code-intelligence/merge-conflicts/apply`
@@ -741,6 +744,7 @@
 - `/api/code-intelligence/security/score/tasks/clear-stuck`
 - `/api/code-intelligence/security/vulnerability-types`
 - `/api/code-intelligence/suggestions`
+- `/api/code-intelligence/trends`
 
 ## /api/code-review
 

@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/e2cbe5821b06a80c8889b46a1080e40f786481c8/docs/developer/ENV_VARS.md) at `e2cbe5821b06`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/71ec251e8539e513e68c98a161365cac04307c96/docs/developer/ENV_VARS.md) at `71ec251e8539`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -766,6 +766,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_WORKER_LOOP_RUN_TIMEOUT` | celery | float | `3600.0` | Seconds run_on_loop waits for a coroutine on the worker loop before cancelling it and raising. Range: 0.1–86400.0. |
 | `AUTOBOT_WORKER_LOOP_SHUTDOWN_TIMEOUT` | celery | float | `15.0` | Seconds the worker shutdown hook gives engine/Redis disposal before stopping the loop anyway. Range: 0.1–300.0. |
 | `AUTOBOT_WORKER_LOOP_START_TIMEOUT` | celery | float | `10.0` | Seconds to wait for a Celery worker's persistent event loop thread to report running. Range: 0.1–120.0. |
+| `AUTOBOT_WORKER_RSS_CRASH_TAIL` | testing | int | `3` | How many trailing report lines of a crashed xdist worker the controller prints (#23021). Range: 0–50. |
+| `AUTOBOT_WORKER_RSS_TOP_N` | testing | int | `15` | How many test modules per pytest worker the worker RSS report keeps, ranked by growth (#23021). Range: 1–200. |
 | `AUTOBOT_WORKFLOW_COMMAND_CWD` | terminal | str | `""` | Directory workflow command steps run in (#19807). Empty means a dedicated 'autobot-workflow-commands' directory under the system temp directory, created on first use, so a step does not start inside the application tree (services/workflow_automation/command_step.py). |
 | `AUTOBOT_WORKFLOW_COMMAND_MAX_OUTPUT_BYTES` | terminal | int | `1048576` | Bytes of stdout, and separately of stderr, a workflow command step keeps; the rest is read and discarded and the step result is marked truncated (#19807). Raising it keeps more of a chatty command's output in memory and in the step result (services/workflow_automation/command_step.py). Range: 1024–104857600. |
 | `AUTOBOT_WORKFLOW_COMMAND_TIMEOUT_S` | terminal | int | `300` | Seconds a workflow command step may run before its whole process group is killed and the step fails with exit code 124 (#19807). Raising it gives slow allowlisted commands more time; lowering it kills stuck commands sooner (services/workflow_automation/command_step.py). Range: 1–3600. |

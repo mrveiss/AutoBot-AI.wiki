@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/70028090d0b0ceaf0b0f2288dad46ef28a320ad0/docs/developer/ENV_VARS.md) at `70028090d0b0`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/672ae31146c311a870c06e0b57756f853328efb4/docs/developer/ENV_VARS.md) at `672ae31146c3`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -816,6 +816,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `SLM_USERS_DATABASE_URL` | slm | str | *(none)* | SQLAlchemy DSN of the SLM admin-users database. Unset falls back to the slm_users database on the colocated PostgreSQL. |
 | `STABILITY_API_KEY` | image_generation | str | *(none)* | Stability AI API key for the image-generation plugin. Environment fallback only: credentials belong in the secrets service. |
 | `VERIFIER_MAX_TOKENS` | verifier | int | `512` | Token budget of the verifier LLM call (un-prefixed legacy name, kept for existing configs). Range: 1–8192. |
+| `VERIFIER_REASON_MAX_CHARS` | verifier | int | `300` | Characters of the verifier's own reason that may reach an approval card, a refusal message or a log (#21843); the reason is redacted first. Un-prefixed, like the verifier's other limits. Range: 1–4000. |
 | `VERIFIER_TIMEOUT_S` | verifier | float | `10.0` | Seconds the verifier LLM call may take (un-prefixed legacy name, kept for existing configs); past it the pass is a 'timeout' degradation (#21844). Range: 0.1–600.0. |
 | `VNC_PORT_WAIT_SECONDS` | slm | int | `60` | Seconds the vnc role's verify step waits for the RFB and websockify ports after provisioning, before xrdp removal is allowed (roles/vnc/vars/main.yml, #22211). Range: 1–3600. |
 | `XRDP_PORT_CLOSE_WAIT_SECONDS` | slm | int | `30` | Seconds the xrdp removal waits for the RDP port to close after the units stop (roles/xrdp/defaults/main.yml, #22211). Range: 1–3600. |

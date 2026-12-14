@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/ec11c6b7fa9acb20fc524774feede3d8a5dbbe3c/autobot-frontend/src/types/generated/api.ts) at `ec11c6b7fa9a`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/ac82ee03afae7bee88c8b3ca6ce80ae26031fe54/autobot-frontend/src/types/generated/api.ts) at `ac82ee03afae`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2336 paths, generated from the backend's OpenAPI schema.
+2337 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1380,6 +1380,7 @@
 - `/api/knowledge_base/collections/{collection_id}/facts`
 - `/api/knowledge_base/connector_credentials/cleanup-requests`
 - `/api/knowledge_base/connector_credentials/scan`
+- `/api/knowledge_base/connector_credentials/vault-import-requests`
 - `/api/knowledge_base/connector_types`
 - `/api/knowledge_base/connectors`
 - `/api/knowledge_base/connectors/health`

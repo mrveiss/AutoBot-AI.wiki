@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/7f084dc69a1d2391920f699e634ad0a5ae982681/autobot-frontend/src/types/generated/api.ts) at `7f084dc69a1d`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/892874b54163fa22bcc4bc0bb9c777a81b3f9b81/autobot-frontend/src/types/generated/api.ts) at `892874b54163`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2337 paths, generated from the backend's OpenAPI schema.
+2336 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -2876,7 +2876,6 @@
 - `/api/workflow/execute`
 - `/api/workflow/workflow/{workflow_id}`
 - `/api/workflow/workflow/{workflow_id}/approve`
-- `/api/workflow/workflow/{workflow_id}/pending_approvals`
 - `/api/workflow/workflow/{workflow_id}/status`
 - `/api/workflow/workflows`
 

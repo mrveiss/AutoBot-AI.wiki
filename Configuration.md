@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/bd68839460f7cdeecbabc0ae640985fecf0113b2/docs/developer/ENV_VARS.md) at `bd68839460f7`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/4bf1743a27b76f42d2aa9961f629420a8deeac32/docs/developer/ENV_VARS.md) at `4bf1743a27b7`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -532,6 +532,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_PRICING_OPENROUTER_URL` | pricing | str | `'https://openrouter.ai/api/v1/models'` | URL of OpenRouter's public models API, the cross-check pricing catalogue. Fetched public-only through the egress guard (#16229). |
 | `AUTOBOT_PRICING_POST_SYNC_TIMEOUT_S` | slm | float | `120.0` | Timeout, in seconds, for the one-shot pricing refresh a code-sync of autobot-backend runs immediately after install/update. A refresh that does not finish within it is recorded as timed out and the sync proceeds regardless — prices stay unknown until the next refresh (autobot-slm-backend/api/_pricing_post_sync.py, #16231). |
 | `AUTOBOT_PRICING_REFRESH_INTERVAL_HOURS` | pricing | int | `24` | Hours between automatic pricing refreshes: the Celery beat cadence, and the floor under the Redis TTL so stored prices can never expire before the next scheduled refresh (#16231). |
+| `AUTOBOT_PROJECT_ROOT_FIXTURE` | testing | bool | false | Set to 1 by a test fixture whose AUTOBOT_PROJECT_ROOT names a checkout-shaped throwaway tree on purpose (#18101). Without it, an override naming a different checkout than the one running raises ProjectRootOverrideMismatch (autobot_shared/paths.py), because every guard would otherwise sweep that other checkout and pass without reading this one. |
 | `AUTOBOT_PROMETHEUS_PORT` | monitoring | str | `'9090'` | TCP port of the Prometheus instance. Also declared in ssot_config.py. |
 | `AUTOBOT_PROMETHEUS_SCRAPE_TOKEN` | security | str | `""` | Read-only bearer token Prometheus presents to /api/metrics/prometheus (#16375). Seeded by the SLM into its secret store and rendered by the deploy roles into backend.env and Prometheus' bearer_token_file. Unset refuses every scrape. |
 | `AUTOBOT_PROMETHEUS_URL` | monitoring | str | `""` | Base URL of the Prometheus metrics server (unset: the SSOT monitoring node). |

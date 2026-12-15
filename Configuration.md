@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/c9c522398af8ffb4cacb9e2283bbaa77f101f237/docs/developer/ENV_VARS.md) at `c9c522398af8`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/bd68839460f7cdeecbabc0ae640985fecf0113b2/docs/developer/ENV_VARS.md) at `bd68839460f7`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -560,6 +560,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_REDIS_TLS_ENABLED` | redis | bool | false | Enable TLS for Redis connections when truthy. |
 | `AUTOBOT_REDIS_TLS_PORT` | redis | int | `6380` | Redis server TCP port for TLS connections. Range: 1–65535. |
 | `AUTOBOT_REDIS_USERNAME` | redis | str | *(none)* | Redis ACL username, sent with the password as AUTH user password (omit to keep the password-only AUTH, #16626). |
+| `AUTOBOT_RELEASE_INFO_CACHE_TTL_SECONDS` | backend | int | `30` | Seconds the release version and commit lookup (git) is reused, so the unauthenticated /api/version route spawns no git process per request (#23171). |
 | `AUTOBOT_REMEDIATION_HEARTBEAT_POLL_S` | backend | int | `5` | How often to re-read the node row while waiting for a post-restart heartbeat (services/reconciler.py, #14344). |
 | `AUTOBOT_REMEDIATION_HEARTBEAT_WAIT_S` | backend | int | `90` | Seconds to wait for a heartbeat after the reconciler restarts a node's agent before recording the remediation as failed. Remediation exists to restore the heartbeat, so the heartbeat is what success means — the restart exiting 0 only says the command ran (services/reconciler.py, #14344). |
 | `AUTOBOT_REMEDIATION_PLAYBOOK_TIMEOUT_S` | backend | int | `180` | Wall-clock ceiling on the ansible-playbook subprocess _restart_service_via_ansible launches. Previously unbounded — a hung SSH connection or stuck remote task blocked remediation for a node indefinitely. manage-service.yml (the only playbook this call path runs) is a single-host, single-service restart that normally completes in seconds; 180s stays comfortably below REMEDIATION_COOLDOWN (300s) while giving generous headroom (services/reconciler.py, services/playbook_executor.py, #14524). |

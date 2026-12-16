@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/2168c2c84e2db7ae3c42b6472d752007fe6e000e/autobot-frontend/src/types/generated/api.ts) at `2168c2c84e2d`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/0fc368d3094da3ec6760a8421f7c1c4309945bf0/autobot-frontend/src/types/generated/api.ts) at `0fc368d3094d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2337 paths, generated from the backend's OpenAPI schema.
+2340 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -2896,6 +2896,9 @@
 - `/api/workflow-automation/workflow_progress/{workflow_id}`
 - `/api/workflow-automation/workflow_state/{workflow_id}`
 - `/api/workflow-automation/workflow_status/{workflow_id}`
+- `/api/workflow-automation/workflow_versions/{workflow_id}`
+- `/api/workflow-automation/workflow_versions/{workflow_id}/diff`
+- `/api/workflow-automation/workflow_versions/{workflow_id}/restore/{version}`
 
 ## /api/workflow-export
 

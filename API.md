@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/be6b5bd737eac79211ff5222dd901d0b433a33f7/autobot-frontend/src/types/generated/api.ts) at `be6b5bd737ea`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/b28869b6a73eaa96394791d0a2220d0b4949222f/autobot-frontend/src/types/generated/api.ts) at `b28869b6a73e`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2340 paths, generated from the backend's OpenAPI schema.
+2342 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -1237,6 +1237,8 @@
 - `/api/knowledge/audit/organization/audit-log`
 - `/api/knowledge/audit/permission-changes`
 - `/api/knowledge/audit/user-activity`
+- `/api/knowledge/chroma/code-graph-unscoped`
+- `/api/knowledge/chroma/code-graph-unscoped/cleanup-requests`
 - `/api/knowledge/chroma/collections`
 - `/api/knowledge/chroma/collections/{name}`
 - `/api/knowledge/chroma/collections/{name}/documents`

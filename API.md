@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/ba7b889a5505a0d318dc2b2a709d426f984589bc/autobot-frontend/src/types/generated/api.ts) at `ba7b889a5505`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/59cd9b865c5f391980d13ac6ea0c160b9dfa3b7f/autobot-frontend/src/types/generated/api.ts) at `59cd9b865c5f`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2342 paths, generated from the backend's OpenAPI schema.
+2344 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -58,6 +58,8 @@
 - `/api/admin/pricing/refresh`
 - `/api/admin/pricing/status`
 - `/api/admin/pricing/{provider}/{model}`
+- `/api/admin/provider-keys/env-keys`
+- `/api/admin/provider-keys/migration-requests`
 - `/api/admin/retention-policies`
 - `/api/admin/retention-policies/{policy_type}`
 - `/api/admin/retention-settings`

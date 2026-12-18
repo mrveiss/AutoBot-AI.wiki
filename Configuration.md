@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/5f8cb20c77196296571d168b9a7395bb0435337d/docs/developer/ENV_VARS.md) at `5f8cb20c7719`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/59cd9b865c5f391980d13ac6ea0c160b9dfa3b7f/docs/developer/ENV_VARS.md) at `59cd9b865c5f`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -752,6 +752,9 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_UPLOAD_SESSION_TTL_HOURS` | knowledge | int | `48` | Hours before an unfinished upload stops taking chunks and is listed for review (#19713). Range: 1–8760. |
 | `AUTOBOT_UPLOAD_STAGING_DIR` | knowledge | str | `""` | Where resumable uploads are staged; empty: uploads-staging under the data directory (#19713). |
 | `AUTOBOT_UPSERT_COMMENT_TIMEOUT` | tooling | float | `30.0` | Seconds each GitHub API call made by the shared sticky-PR-comment action waits before giving up (.github/actions/upsert-pr-comment/upsert_pr_comment.py, #12984). A value that is not a finite number above zero is rejected with a warning and the default is used, since 0, NaN and a negative would mean no timer or an expired one. |
+| `AUTOBOT_URLVOID_DAILY_QUOTA` | rate_limit | int | *(none)* | Optional URLVoid requests allowed per UTC day (#22614). Unset means no daily cap: the provider publishes none. Once a set cap is spent, the threat-intel client returns a quota-exhausted result without calling out and the status endpoint reports it. |
+| `AUTOBOT_URLVOID_MONTHLY_QUOTA` | rate_limit | int | *(none)* | URLVoid requests allowed per UTC month (#22614). Unset means the AUTOBOT_URLVOID_PLAN plan's monthly credits; set it to override. Same exhaustion behaviour as the daily quota. |
+| `AUTOBOT_URLVOID_PLAN` | rate_limit | str | `'basic'` | URLVoid (APIVoid) plan the key belongs to: basic, startup, growth or business (#22614). Sets the monthly credit quota from the provider's published plan figures; an unknown name falls back to basic. |
 | `AUTOBOT_USERS_DATABASE_URL` | postgres | str | *(none)* | Full SQLAlchemy connection URL for the users database. Overrides AUTOBOT_POSTGRES_* individual vars when set. |
 | `AUTOBOT_USER_EMAIL_AUDIT_BATCH_SIZE` | orchestrator | int | `500` | Users read per query by the legacy-email audit (#18395), scanned in id order. Floored at 50. Range: 50–None. |
 | `AUTOBOT_USER_EMAIL_AUDIT_LISTED_MAX` | orchestrator | int | `200` | Most user ids the legacy-email proposal lists (#18395). The count is always exact; only the ids an approval may rewrite are capped, so a larger set is approved and rewritten in rounds. Floored at 1. Range: 1–None. |

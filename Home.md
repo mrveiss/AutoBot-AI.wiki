@@ -1,4 +1,4 @@
-> **Generated** from [`README.md`](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/README.md) at `972d3a2086ef`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`README.md`](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/README.md) at `19a33ed9fe5b`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 <div align="center">
 
@@ -12,12 +12,12 @@ Feed it your docs, your codebase, your business knowledge.
 Plug in any LLM you trust — local or hosted.
 Your data stays on your machines. Your AI stays yours.
 
-[Get Started](#quick-start) · [Documentation](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs) · [Community](https://github.com/mrveiss/AutoBot-AI/discussions) · [Sponsor](https://github.com/sponsors/mrveiss)
+[Get Started](#quick-start) · [Documentation](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs) · [Community](https://github.com/mrveiss/AutoBot-AI/discussions) · [Sponsor](https://github.com/sponsors/mrveiss)
 
 [![CI](https://github.com/mrveiss/AutoBot-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/mrveiss/AutoBot-AI/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/mrveiss/AutoBot-AI/branch/main/graph/badge.svg)](https://codecov.io/gh/mrveiss/AutoBot-AI)
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/mrveiss?label=Sponsor&logo=GitHub&style=flat-square)](https://github.com/sponsors/mrveiss)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/LICENSE)
 
 </div>
 
@@ -64,13 +64,13 @@ AutoBot is three layers, bottom to top:
    so it stays small relative to what it delivers. Modules include **Company OS** (an
    autonomous *agent-company*), **Codebase Analytics**, and the **Transcriber**.
 
-→ Full picture: [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/architecture/PLATFORM_MODEL.md)
+→ Full picture: [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/architecture/PLATFORM_MODEL.md)
 
 ## Quick Start
 
 **Which path?** On a dedicated Ubuntu host, use the one-line installer (Option A). On
 anything else, use Docker (Option B). Hardware and OS requirements are in one table:
-[INSTALL.md#requirements](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/INSTALL.md#requirements).
+[INSTALL.md#requirements](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/INSTALL.md#requirements).
 
 **Option A — One-line installer (dedicated Ubuntu host).** Deploys the **Service Lifecycle
 Manager (SLM) control plane** — Postgres, the SLM backend and nginx. The SLM then
@@ -120,7 +120,7 @@ in **SLM Admin > Settings > LLM** (`http://localhost/slm/`, then Settings, then 
   `/onboarding` page, which has three steps: **System Check**, **Choose Preset**, and
   **Review & Apply**.
 
-→ Full install options and the two-phase deployment flow: [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/INSTALL.md).
+→ Full install options and the two-phase deployment flow: [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/INSTALL.md).
 
 ---
 
@@ -148,18 +148,18 @@ control:
   gateway, human-oversight-capable governance) designed to help with EU AI Act, NIS2 and
   data-protection obligations. The standards and regulations we are **working towards**,
   with their status and open work, are listed in
-  [Compliance Targets](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/compliance/COMPLIANCE_TARGETS.md); see also
-  [EU AI Act, NIS2 & Governance Fit](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/architecture/EU_AI_GOVERNANCE.md). No
+  [Compliance Targets](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/compliance/COMPLIANCE_TARGETS.md); see also
+  [EU AI Act, NIS2 & Governance Fit](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/architecture/EU_AI_GOVERNANCE.md). No
   compliance or certification is claimed.
 
-→ Browse everything in the [Capability Catalog](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/features/CATALOG.md).
+→ Browse everything in the [Capability Catalog](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/features/CATALOG.md).
 
 ---
 
 ## System Requirements
 
 Requirements (OS, RAM, disk, init system) are kept in one place, so they cannot drift:
-see the table in [INSTALL.md#requirements](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/INSTALL.md#requirements).
+see the table in [INSTALL.md#requirements](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/INSTALL.md#requirements).
 
 ---
 
@@ -187,7 +187,7 @@ inference, and workers — across one or more machines:
 | **Scale** | Add fleet nodes, add NPU workers, assign roles, provision new capacity |
 
 The SLM dashboard lives at **http://localhost/slm/**. See
-[SLM deployment](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/guides/slm-docker-ansible-deployment.md).
+[SLM deployment](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/guides/slm-docker-ansible-deployment.md).
 
 ## Modules
 
@@ -197,14 +197,14 @@ what they deliver.
 
 - **Company OS** — an autonomous *agent-company*: define a virtual company of AI agents
   (and human co-workers), give them goals and a backlog, schedule them to work
-  autonomously, and govern their spend. See [Company OS](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/llc/_index.md).
+  autonomously, and govern their spend. See [Company OS](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/llc/_index.md).
 - **Codebase Analytics** — understand codebases, extract insights, and identify risks
   entirely on your own hardware: code structure analysis, risk detection, and dependency
   insights, with no source ever leaving your machines.
 - **Transcriber** — a general-purpose audio transcription module: organize projects and
   recordings, transcribe locally, and export transcripts.
 
-→ Browse all capabilities in the [Capability Catalog](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/features/CATALOG.md).
+→ Browse all capabilities in the [Capability Catalog](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/features/CATALOG.md).
 
 ---
 
@@ -213,7 +213,7 @@ what they deliver.
 AutoBot keeps your AI and your data on infrastructure you control:
 
 - **Data privacy** — your data never leaves your hardware, which helps you meet your own
-  data-protection obligations ([what we are working towards](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/compliance/COMPLIANCE_TARGETS.md))
+  data-protection obligations ([what we are working towards](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/compliance/COMPLIANCE_TARGETS.md))
 - **Predictable cost** — local inference runs at zero marginal cost per request; no
   per-request fees
 - **Full control** — run custom models, modify the code, no vendor lock-in
@@ -224,9 +224,9 @@ AutoBot keeps your AI and your data on infrastructure you control:
 
 ## Architecture Overview
 
-> Full diagrams (data flows, deployment topologies, sequence diagrams): [docs/architecture/system-diagram.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/architecture/system-diagram.md)  
-> The conceptual model (core → SLM → modules): [docs/architecture/PLATFORM_MODEL.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/architecture/PLATFORM_MODEL.md)  
-> Feature walkthroughs and demo recording scripts: [docs/DEMOS.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/DEMOS.md)
+> Full diagrams (data flows, deployment topologies, sequence diagrams): [docs/architecture/system-diagram.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/architecture/system-diagram.md)  
+> The conceptual model (core → SLM → modules): [docs/architecture/PLATFORM_MODEL.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/architecture/PLATFORM_MODEL.md)  
+> Feature walkthroughs and demo recording scripts: [docs/DEMOS.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/DEMOS.md)
 
 ```mermaid
 graph TB
@@ -273,7 +273,7 @@ graph TB
 ## Deployment Options
 
 The one-line installer and Docker are described once, in [Quick Start](#quick-start).
-Full details for both: [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/INSTALL.md).
+Full details for both: [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/INSTALL.md).
 
 ### Development Mode
 For contributing to AutoBot:
@@ -287,15 +287,15 @@ docker compose --env-file docker/.env.docker --env-file docker/.env.secrets up -
 ## Running AutoBot
 
 - **Upgrade:** use the built-in updater in the SLM web UI: **Maintenance > Updates**, then
-  the **Code Sync** tab. See the [Code Update runbook](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/runbooks/CODE_UPDATE.md).
-- **Backup, restore and disaster recovery:** [Disaster Recovery](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/operations/disaster-recovery.md).
+  the **Code Sync** tab. See the [Code Update runbook](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/runbooks/CODE_UPDATE.md).
+- **Backup, restore and disaster recovery:** [Disaster Recovery](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/operations/disaster-recovery.md).
 - **Hardened Docker deployment** (production overlay). `--profile ollama` starts the bundled
   model server the default provider settings point at; pull the models as in
   [Quick Start](#quick-start), or configure a hosted provider and drop the profile:
   ```bash
   docker compose -f docker-compose.yml -f docker-compose.hardened.yml --env-file docker/.env.docker --env-file docker/.env.secrets --profile ollama up -d
   ```
-- **Uninstall and other installer options:** [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/INSTALL.md).
+- **Uninstall and other installer options:** [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/INSTALL.md).
 
 ---
 
@@ -373,8 +373,8 @@ AutoBot's LLM gateway supports local and hosted providers (Ollama, OpenAI, Anthr
 Groq, vLLM, HuggingFace, and OpenRouter). When a model hits a rate limit or quota cap,
 requests automatically route to a backup model via configurable fallback chains.
 
-- [LLM Fallback Configuration](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/backend/llm-fallback.md) — configure fallback chains, tune rate limits, and troubleshoot quota issues
-- [Environment Variables Reference](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/configuration/environment-variables.md) — full variable listing including `AUTOBOT_FALLBACK_CHAIN_*` and `AUTOBOT_LLM_RL_*`
+- [LLM Fallback Configuration](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/backend/llm-fallback.md) — configure fallback chains, tune rate limits, and troubleshoot quota issues
+- [Environment Variables Reference](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/configuration/environment-variables.md) — full variable listing including `AUTOBOT_FALLBACK_CHAIN_*` and `AUTOBOT_LLM_RL_*`
 
 ---
 
@@ -382,7 +382,7 @@ requests automatically route to a backup model via configurable fallback chains.
 
 We welcome contributions! Whether you're fixing bugs, adding features, or improving documentation:
 
-1. Check out [CONTRIBUTING.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/CONTRIBUTING.md) for guidelines
+1. Check out [CONTRIBUTING.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/CONTRIBUTING.md) for guidelines
 2. Look for issues tagged `good-first-issue` if you're new
 3. Join the community discussion in [GitHub Discussions](https://github.com/mrveiss/AutoBot-AI/discussions)
 
@@ -435,7 +435,7 @@ Find issues matching your skill area:
 ### 📖 Step-by-Step Contribution Guide
 
 Detailed contribution process, code style guidelines, and development setup:
-→ **[Read CONTRIBUTORS.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/CONTRIBUTORS.md)**
+→ **[Read CONTRIBUTORS.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/CONTRIBUTORS.md)**
 
 ---
 
@@ -458,21 +458,21 @@ Your support helps us:
 
 ## License
 
-AutoBot is open source under the **[Apache License 2.0](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/LICENSE)**. Free forever for
+AutoBot is open source under the **[Apache License 2.0](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/LICENSE)**. Free forever for
 everyone — use it, modify it, distribute it, and profit from it, no permission or fees
-required. Attribution is required (see [NOTICE](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/NOTICE)), and the "AutoBot" / "mrveiss"
+required. Attribution is required (see [NOTICE](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/NOTICE)), and the "AutoBot" / "mrveiss"
 names may not be used to endorse derived products without permission.
 
 **Free forever for individuals and hobbyists.** Nothing you can do with AutoBot today
 becomes paid tomorrow. Production support is how we keep it funded — see
-[FUNDING.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/FUNDING.md).
+[FUNDING.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/FUNDING.md).
 
 ## Production support & funding
 
 <!-- Tier copy is canonical in FUNDING.md (#9846) — do not restate tier definitions here. -->
 AutoBot is free to run forever. Paid production support (Community / Production Support /
 Compliance Pack) is how the project stays funded — tier definitions, sponsorship links, and
-the support contact path live in **[FUNDING.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/FUNDING.md)**.
+the support contact path live in **[FUNDING.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/FUNDING.md)**.
 
 ---
 
@@ -507,17 +507,17 @@ the support contact path live in **[FUNDING.md](https://github.com/mrveiss/AutoB
 
 ## Documentation
 
-- [Documentation Index](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/INDEX.md) — the full documentation home
-- [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/architecture/PLATFORM_MODEL.md) — core → SLM → modules
-- [Capability Catalog](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/docs/features/CATALOG.md) — everything AutoBot can do
-- [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/INSTALL.md) — detailed setup instructions
-- [CONTRIBUTING.md](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/CONTRIBUTING.md) — get involved
+- [Documentation Index](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/INDEX.md) — the full documentation home
+- [The AutoBot Platform Model](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/architecture/PLATFORM_MODEL.md) — core → SLM → modules
+- [Capability Catalog](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/features/CATALOG.md) — everything AutoBot can do
+- [INSTALL.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/INSTALL.md) — detailed setup instructions
+- [CONTRIBUTING.md](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/CONTRIBUTING.md) — get involved
 
 ---
 
 ## Status
 
-**Current version**: see the [GitHub Releases](https://github.com/mrveiss/AutoBot-AI/releases) page and the [CHANGELOG](https://github.com/mrveiss/AutoBot-AI/blob/972d3a2086ef5235106bc2c83817180b07aca3a8/CHANGELOG.md) (Active Development)
+**Current version**: see the [GitHub Releases](https://github.com/mrveiss/AutoBot-AI/releases) page and the [CHANGELOG](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/CHANGELOG.md) (Active Development)
 
 AutoBot is actively developed and used for self-hosted AI.
 It's suitable for:

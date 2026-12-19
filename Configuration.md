@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/62b3c4ed68bd20ce9458dcf6b2a07994f1773116/docs/developer/ENV_VARS.md) at `62b3c4ed68bd`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/be9ed557320342b30fed4991b3daeb4edb411407/docs/developer/ENV_VARS.md) at `be9ed5573203`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -231,6 +231,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_CONVERSATION_FILE_CLEANUP_MAX_ATTEMPTS` | conversation_files | int | `3` | How many times an approved removal of a deleted conversation file may be refused (still referenced, path outside the store, unlink error) before it is no longer proposed again. The file is then reported as stuck in the storage stats and logged, and its bytes stay. Raising it retries more; lowering it stops sooner (conversation_file_cleanup.py, #20234). |
 | `AUTOBOT_CONVERSATION_FILE_USER_QUOTA_BYTES` | knowledge | int | `1073741824` | Bytes one user may keep in conversation files (soft-deleted ones count until their bytes are removed); an upload past it is refused with HTTP 413 and a stable code (conversation_file_quota.py, #20217). Range: 0–1099511627776. |
 | `AUTOBOT_DB_BACKUP_KEEP` | slm | int | `5` | Number of pg_dump backups retained per component before the oldest are pruned. Raising it keeps a longer rollback history at the cost of more disk in the backup directory; lowering it frees disk sooner but shortens how far back a restore can reach (autobot-slm-backend/api/code_sync.py, #11376). |
+| `AUTOBOT_DB_INIT_MAX_ATTEMPTS` | postgres | int | `5` | Attempts the backend makes to reach the users database at startup before it gives up (#12293). Only a transient fault is retried; a credential or missing-database fault fails fast on the first attempt. Range: 1–None. |
+| `AUTOBOT_DB_INIT_RETRY_DELAY_SECONDS` | postgres | float | `3.0` | Seconds between the backend's startup attempts to reach the users database (#12293). Range: 0.0–None. |
 | `AUTOBOT_DELEGATION_ENABLED` | ai | bool | false | Master switch for the delegate tool. Off, it records the delegation request and does not dispatch it. |
 | `AUTOBOT_DEPLOYMENT_MODE` | system | str | `""` | Topology. Unset: auto-detect -- docker_local in a container, else local (#19316). |
 | `AUTOBOT_DESKTOP_CONTROL_LOCK_TTL_SECONDS` | desktop | int | `120` | Idle-TTL for a desktop-control lock: if not refreshed within this window, it auto-expires and control returns to the agent. Raising it tolerates a longer human takeover before auto-release; lowering it returns control to the agent sooner after the human goes idle (api/desktop_control_lock.py). |

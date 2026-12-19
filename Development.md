@@ -1,4 +1,4 @@
-> **Generated** from [`CONTRIBUTING.md`](https://github.com/mrveiss/AutoBot-AI/blob/c96e797788acdaed848bfdd24cc4bd0e0cb0c9c3/CONTRIBUTING.md) at `c96e797788ac`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`CONTRIBUTING.md`](https://github.com/mrveiss/AutoBot-AI/blob/07a79771a18efa5fc6e5bc39ddc9804be4e0c33b/CONTRIBUTING.md) at `07a79771a18e`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # Contributing to AutoBot
 
@@ -15,7 +15,7 @@ AutoBot is a self-hosted AI platform. Contributions that make it faster, more re
 - Pick **one** clear thing to fix or improve
 - Touch the **smallest possible number of files**
 - All tests pass and CI is green
-- Fill out the [PR template](https://github.com/mrveiss/AutoBot-AI/blob/c96e797788acdaed848bfdd24cc4bd0e0cb0c9c3/.github/PULL_REQUEST_TEMPLATE.md) fully
+- Fill out the [PR template](https://github.com/mrveiss/AutoBot-AI/blob/07a79771a18efa5fc6e5bc39ddc9804be4e0c33b/.github/PULL_REQUEST_TEMPLATE.md) fully
 
 These get reviewed quickly when they are clean and targeted.
 
@@ -30,7 +30,7 @@ Good candidates: bug fixes, documentation corrections, test coverage gaps, Docke
    - Clear description of what changed and why
    - Proof it works (manual testing notes, curl output, or test run)
    - All tests passing and CI green
-   - [PR template](https://github.com/mrveiss/AutoBot-AI/blob/c96e797788acdaed848bfdd24cc4bd0e0cb0c9c3/.github/PULL_REQUEST_TEMPLATE.md) fully filled out
+   - [PR template](https://github.com/mrveiss/AutoBot-AI/blob/07a79771a18efa5fc6e5bc39ddc9804be4e0c33b/.github/PULL_REQUEST_TEMPLATE.md) fully filled out
 
 PRs that follow this path are **much** more likely to be accepted, even when they are large.
 
@@ -54,7 +54,7 @@ Example: `fix(chat): prevent duplicate messages on reconnect (#1234)`
 
 ### Use the PR Template
 
-Every pull request must follow [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/mrveiss/AutoBot-AI/blob/c96e797788acdaed848bfdd24cc4bd0e0cb0c9c3/.github/PULL_REQUEST_TEMPLATE.md). Required sections: Thinking Path, What Changed, Verification, Risks, and Checklist.
+Every pull request must follow [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/mrveiss/AutoBot-AI/blob/07a79771a18efa5fc6e5bc39ddc9804be4e0c33b/.github/PULL_REQUEST_TEMPLATE.md). Required sections: Thinking Path, What Changed, Verification, Risks, and Checklist.
 
 ### Tests Must Pass
 

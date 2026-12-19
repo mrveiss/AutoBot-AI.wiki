@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/0e5e289a66acab668a7585ac5e530fd4c955b5c4/docs/developer/ENV_VARS.md) at `0e5e289a66ac`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/5dee5c1c9b404e8c7c1666293f8ac8195e701f8b/docs/developer/ENV_VARS.md) at `5dee5c1c9b40`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -794,6 +794,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_VNC_CLIENT_FRAME_TIMEOUT_S` | desktop | int | `15` | Seconds to wait for the framebuffer after a screenshot request to a /secrets host (api/vnc_rfb_client.py). Range: 1–300. |
 | `AUTOBOT_VNC_CLIENT_MAX_FRAMEBUFFER_BYTES` | desktop | int | `67108864` | Largest framebuffer rectangle, in bytes, a screenshot read accepts before refusing (api/vnc_rfb_client.py). Range: 1048576–1073741824. |
 | `AUTOBOT_VNC_CLIENT_MAX_TEXT_BYTES` | desktop | int | `1048576` | Largest desktop name or server clipboard text, in bytes, an RFB connection to a /secrets host accepts before refusing it (api/vnc_rfb_client.py). Range: 1024–67108864. |
+| `AUTOBOT_VNC_CLIENT_PATH` | desktop | str | `'/vnc.html'` | Path of the noVNC client page on a websockify host (config.port.vnc_client_path). The backend proxy route and upstream fetch/probe (api/vnc_proxy.py) and the ssot vnc_url/browser_vnc_url use it; sync-env.sh maps it to VITE_VNC_CLIENT_PATH for both frontends. |
 | `AUTOBOT_VNC_INPUT_STEP_DELAY_S` | desktop | float | `0.02` | Seconds between synthesised input events (click press/release, drag path points) sent to a /secrets host, so the remote server applies them in order (api/vnc_host_actions.py). Range: 0.0–5.0. |
 | `AUTOBOT_VNC_OBSERVATION_TIMEOUT_S` | desktop | int | `1` | Seconds the VNC proxy waits when it posts an observation event to the MCP bridge (api/vnc_proxy.py). Fire-and-forget, so short. Range: 1–60. |
 | `AUTOBOT_VNC_PORT` | network | int | `6080` | Port of the VNC web interface (novnc), used by the desktop-control/VNC proxy surface. |

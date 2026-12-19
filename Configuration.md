@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/19a33ed9fe5b7d0d8bbccf7cb603635a28e27ac6/docs/developer/ENV_VARS.md) at `19a33ed9fe5b`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/f5884aa2575c21dd9c5b11764985440032ea9533/docs/developer/ENV_VARS.md) at `f5884aa2575c`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -740,6 +740,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_TRAJECTORY_PRUNE_REWARD_FLOOR` | ai | float | `0.4` | Reward below which an aged trajectory is pruned. Stale low-reward failures are noise that costs retrieval precision (#11263). |
 | `AUTOBOT_TRAJECTORY_USER_SCOPED` | ai | bool | true | Scope trajectory retrieval by user as well as tenant. tenant_id alone is insufficient in single-company deployments where org_id is empty or identical for everyone (#11089). |
 | `AUTOBOT_TRANSCRIBER_DB_PATH` | voice | str | `'data/transcriber.db'` | SQLite database backing the transcriber. Relative to the working directory unless given as an absolute path. |
+| `AUTOBOT_TRANSCRIBER_DEFAULT_LANGUAGE` | voice | str | `'en'` | Language an upload is transcribed in when its audio cannot be heard for language identification (Whisper not loadable, unreadable audio) and its filename names none (#22302). |
+| `AUTOBOT_TRANSCRIBER_LANGUAGE_ID_MIN_CONFIDENCE` | voice | float | `0.5` | Lowest probability at which the language Whisper hears in an upload's first 30 s is used to route it. Below it, a language token in the filename decides; with none, Whisper transcribes with no language hint and detects the language itself (voice_processing/language_detection.py, #22302). Range: 0.0–1.0. |
 | `AUTOBOT_TRANSCRIBER_PROGRESS_MAX_S` | voice | float | `3600.0` | Maximum seconds a transcriber recording progress SSE stream stays open. Range: 1.0–86400.0. |
 | `AUTOBOT_TRANSCRIBER_PROGRESS_POLL_S` | voice | float | `1.0` | Seconds between status polls on the transcriber recording progress SSE stream. Range: 0.1–60.0. |
 | `AUTOBOT_TRANSCRIPT_ANALYSIS_MAX_TOKENS` | ai | int | `4096` | Output-token budget for one transcript analysis: the transcripts analysis WebSocket and the transcriber ai/ask route (transcriber/ai/prompts.py, #16924). Set explicitly because LLMService.stream() otherwise applies the general task default of 1024, which cut long summaries and protocols off mid-answer. Range: 256–32768. |

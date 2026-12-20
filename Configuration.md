@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/8f2ed9e9d4bfac5c321df75f2fdddaf6592182c7/docs/developer/ENV_VARS.md) at `8f2ed9e9d4bf`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/b9f7c5fead1dd960a8fa65a4853a4b22759fac1d/docs/developer/ENV_VARS.md) at `b9f7c5fead1d`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -206,7 +206,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_CODEEXEC_TIMEOUT_SECONDS` | execution | int | `120` | Seconds a compose-tool sandbox execution may run (GH#11568). |
 | `AUTOBOT_CODE_ANALYSIS_POOL_MAX_TASKS` | backend | int | `8` | Tasks a code-analysis child handles before it is recycled. Recycling bounds memory growth in long-lived children. |
 | `AUTOBOT_CODE_ANALYSIS_POOL_WORKERS` | backend | int | `2` | Child processes used to offload code analysis. Deliberately small: each carries a full interpreter, and analysis is bursty rather than sustained. |
-| `AUTOBOT_CODE_INDEX_GIT_TIMEOUT_SECONDS` | knowledge | int | `10` | Ceiling on each read-only git call the code indexer's provenance lookups make. Raising it tolerates a slower git history walk on a large repo; lowering it fails a stalled git call faster, at the risk of a false timeout on a legitimately slow repo (services/knowledge/code_indexer.py). |
+| `AUTOBOT_CODE_INDEX_GIT_TIMEOUT_SECONDS` | knowledge | int | `10` | Ceiling on each read-only git call the code indexer's provenance lookups make. Raising it tolerates a slower git history walk on a large repo; lowering it fails a stalled git call faster, at the risk of a false timeout on a legitimately slow repo (services/knowledge/code_graph_provenance.py). |
 | `AUTOBOT_CODE_INDEX_MAX_CALL_SITES_PER_EDGE` | knowledge | int | `50` | Most call-site lines one code-graph call edge records. Calls past the cap are counted in the edge's dropped_call_sites rather than lost silently; raising it stores more lines per edge in the vector store's metadata (services/knowledge/code_call_sites.py). Range: 1–10000. |
 | `AUTOBOT_CODE_INDEX_RUN_TIMEOUT_SECONDS` | analytics | float | `180.0` | Seconds the code-index subprocess may run before the analytics run reports it timed out (#18056). |
 | `AUTOBOT_CODE_INTEL_ANALYSIS_MAX_CODE_CHARS` | analytics | int | `200000` | Longest code snippet (characters) kept in a stored code-intelligence analysis record; longer code is truncated in the stored copy only, the analysis itself sees all of it (code_intelligence_analysis_store.py, #18748). Range: 1–5000000. |

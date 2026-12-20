@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/a4b9094267191bcb0ec53b785112c9ee35078471/autobot-frontend/src/types/generated/api.ts) at `a4b909426719`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/fa66a6cd408f8b4eced8137427429610b7a9d801/autobot-frontend/src/types/generated/api.ts) at `fa66a6cd408f`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2344 paths, generated from the backend's OpenAPI schema.
+2346 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -617,6 +617,7 @@
 - `/api/chat/message`
 - `/api/chat/presets`
 - `/api/chat/presets/{preset_id}`
+- `/api/chat/remote-approval/accounts`
 - `/api/chat/reset`
 - `/api/chat/sessions`
 - `/api/chat/sessions/{session_id}`
@@ -626,6 +627,7 @@
 - `/api/chat/sessions/{session_id}/company`
 - `/api/chat/sessions/{session_id}/export`
 - `/api/chat/sessions/{session_id}/folder`
+- `/api/chat/sessions/{session_id}/remote-approval`
 - `/api/chat/sessions/{session_id}/role`
 - `/api/chat/sessions/{session_id}/share`
 - `/api/chat/sessions/{session_id}/share-link`

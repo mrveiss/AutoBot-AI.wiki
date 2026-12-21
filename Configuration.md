@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/c07e184452b084f59e1c220688e3f76038a1c42e/docs/developer/ENV_VARS.md) at `c07e184452b0`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/72900c63aad336b5be98fa62ae5f4090a88d6290/docs/developer/ENV_VARS.md) at `72900c63aad3`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -436,6 +436,10 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_LLM_TRACING_INCLUDE_CONTENT` | security | bool | false | Send prompt and response text to an enabled LLM tracing destination (#19933). Off: only metadata (ids, model, token usage, latency) is sent. On: the text is sent after the outbound credential redaction. |
 | `AUTOBOT_LOGS_BACKUP_DIR` | logging | str | `'backup'` | Directory where rotated log archives are written. |
 | `AUTOBOT_LOGS_DIR` | logging | str | `""` | Primary directory for application log files (#20894). Every deploy route sets it (ansible env templates and units, docker-compose's /app/logs volume). Unset: $XDG_STATE_HOME/autobot/logs (~/.local/state/autobot/logs); never inside the source tree. A relative value is anchored at AUTOBOT_BASE_DIR, never the cwd. AUTOBOT_LOG_DIR is a deprecated alias. |
+| `AUTOBOT_LOG_ENV_PURGE_MAX_CONTINUATION` | logging | int | `20` | Most non-record continuation lines the env-override purge drops after one matched line (#23456). Range: 0–None. |
+| `AUTOBOT_LOG_ENV_PURGE_MAX_FILES` | logging | int | `50` | Most log files one env-override log purge scans or rewrites in a pass (#23456). Range: 1–None. |
+| `AUTOBOT_LOG_ENV_PURGE_MAX_FILE_BYTES` | logging | int | `1073741824` | A log file larger than this many bytes is skipped, and named, by the env-override purge (#23456). Range: 1–None. |
+| `AUTOBOT_LOG_ENV_PURGE_MAX_LINE_CHARS` | logging | int | `65536` | Most characters the env-override purge reads at once; longer lines go in chunks (#23456). Range: 256–None. |
 | `AUTOBOT_LOG_FLOOD_ENABLED` | logging | bool | true | Bound how many identical WARNING/ERROR records one call site may emit per window (#15774). |
 | `AUTOBOT_LOG_FLOOD_MAX_KEYS` | logging | int | `2048` | Maximum distinct call sites tracked by the log-flood guard before least-recent eviction. |
 | `AUTOBOT_LOG_FLOOD_THRESHOLD` | logging | int | `5` | Records one log call site may emit per flood window before the rest are suppressed. |

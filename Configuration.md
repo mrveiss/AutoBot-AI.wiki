@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/8c551f39ab81a72104b4a378a348da432d29b1d5/docs/developer/ENV_VARS.md) at `8c551f39ab81`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/04c622779353b47636f1f55e00d4b38e3ccc6831/docs/developer/ENV_VARS.md) at `04c622779353`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -68,6 +68,8 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_ALEMBIC_UPGRADE_TIMEOUT_S` | slm | float | `300.0` | Timeout, in seconds, for `alembic upgrade heads` during a component's post-sync migration step. Raising it tolerates a slower migration; lowering it fails a wedged migration sooner (autobot-slm-backend/api/code_sync_paths.py, #11255, #16713). |
 | `AUTOBOT_ALLOW_CONFIG_EDITS` | system | bool | false | Permit writes to the repository's tracked config files. Off by default: the codebase is the source of truth and an edit made here is invisible to deployment (#11220). |
 | `AUTOBOT_ANALYTICS_DRAIN_TIMEOUT_SECONDS` | celery | float | `15.0` | Seconds an analytics task waits for its own fire-and-forget tasks to settle before cancelling them. Range: 0.1–600.0. |
+| `AUTOBOT_ANTI_PATTERN_CACHE_TTL` | backend | int | `3600` | Seconds the latest anti-pattern report stays cached; per-root reports use AUTOBOT_ANTI_PATTERN_ROOT_REPORT_TTL (#22359). Range: 1–604800. |
+| `AUTOBOT_ANTI_PATTERN_ROOT_REPORT_TTL` | backend | int | `2592000` | Seconds a per-root anti-pattern report is kept; matches the debt result lifetime (#22359). Range: 1–31104000. |
 | `AUTOBOT_API_CALL_PATTERNS_MAX` | analytics | int | `10000` | Most recent API calls the in-process analytics state keeps (analytics_controller.py). Older calls drop off; the persisted copy in Redis is trimmed to the same count (#21684). Range: 100–1000000. |
 | `AUTOBOT_API_KEY_LEGACY_GRACE_DAYS` | slm | int | `90` | Days an API key created before scope enforcement keeps its owner's full authority, with a warning on every use, before it is refused until re-issued with explicit scopes (#16040 AC5; owner ruling: 90). |
 | `AUTOBOT_API_KEY_SCOPES_ENFORCED_FROM` | slm | str | `'2026-09-11'` | ISO date from which API-key scopes are enforced; keys created before it get the legacy grace period. Set it to the day enforcement reached this deployment if that was later (#16040 AC5). |

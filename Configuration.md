@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/9b5568206d3fb9cbb7750ad1b49433ff2a662a8b/docs/developer/ENV_VARS.md) at `9b5568206d3f`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/0c79220b4f3302ef27e515059cf7661dc7b4fbbb/docs/developer/ENV_VARS.md) at `0c79220b4f33`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -525,7 +525,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_ORCHESTRATOR_MODEL` | ai | str | `'llama3.2:1b'` | Ollama model name used for the main orchestrator/routing loop. |
 | `AUTOBOT_ORPHAN_GRACE_HOURS` | storage | int | `24` | An orphan-storage detector (#17038/#17039) excludes anything younger than this many hours, so a clone or file still being written is never offered for cleanup. Clamped to at least 1 -- 0 would offer data mid-write. Raising it widens the safety window before a genuine orphan is even listed; lowering it surfaces one sooner (services/orphan_storage.py). Range: 1–720. |
 | `AUTOBOT_OTEL_ENABLED` | otel | bool | false | Enable OpenTelemetry tracing when truthy. |
-| `AUTOBOT_OTEL_ENDPOINT` | otel | str | *(none)* | OTLP collector endpoint URL (e.g. http://otel-collector:4317). |
+| `AUTOBOT_OTEL_ENDPOINT` | otel | str | *(none)* | OTLP collector endpoint URL; falls back to AUTOBOT_JAEGER_ENDPOINT when unset. |
 | `AUTOBOT_OTEL_PROTOCOL` | otel | str | `'grpc'` | OTLP export protocol: 'grpc' or 'http/protobuf'. |
 | `AUTOBOT_OTEL_SAMPLE_RATE` | otel | float | `0.1` | Fraction of traces to sample (0.0–1.0). Range: 0.0–1.0. |
 | `AUTOBOT_OTEL_SERVICE_VERSION` | otel | str | `""` | Service version tag attached to all OTel spans; unset omits `service.version` (#17821). |
@@ -544,6 +544,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_PERSON_COPY_LOCK_TTL_S` | backend | int | `60` | Seconds the per-person lock on a copy push is held before it expires; the SLM POST timeout is derived from it (#10200). Range: 10–600. |
 | `AUTOBOT_PERSON_COPY_LOCK_WAIT_S` | backend | int | `15` | Seconds a push waits for another worker's lock on the same person before it records a failure (#10200). Range: 1–120. |
 | `AUTOBOT_PERSON_COPY_REFUSED_RETRY_INTERVAL_S` | backend | int | `3600` | Seconds before a person copy the SLM refused as last platform admin is pushed again (#21018). Range 60 to 604800. |
+| `AUTOBOT_PG_DUMP_TIMEOUT` | slm | float | `300.0` | Timeout, in seconds, for the pre-update `pg_dump` backup of a component database. The timeout message reports this value (autobot-slm-backend/api/code_sync_paths.py, #18056). |
 | `AUTOBOT_PIP_INSTALL_TIMEOUT` | slm | float | `300.0` | Timeout, in seconds, for a `pip install` during venv reconciliation. Raising it tolerates a slower package install; lowering it fails a stuck install sooner (autobot-slm-backend/api/venv_reconcile.py). |
 | `AUTOBOT_PIP_UNINSTALL_TIMEOUT` | slm | float | `120.0` | Timeout, in seconds, for a `pip uninstall` during venv reconciliation. Raising it tolerates a slower removal; lowering it fails a stuck uninstall sooner (autobot-slm-backend/api/venv_reconcile.py). |
 | `AUTOBOT_PLAN_BEST_OF_N_COUNT` | ai | int | `3` | How many candidate plans best-of-N generates before selection. Clamped to a minimum of 2, since best-of-1 is not a selection. |
@@ -587,6 +588,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_PROVISION_STALE_SECONDS` | provisioning | int | `1800` | How long a provision run may report no progress before the setup wizard treats it as abandoned and lets a new run supersede it (#14856). Keyed on observed progress, not on time since start, so a slow-but-live run is never superseded; the floor keeps a value too small to distinguish the two from wedging the wizard the other way. Range: 60–86400. |
 | `AUTOBOT_PR_BODY_GH_TIMEOUT_SECONDS` | tooling | int | `120` | Seconds scripts/validate_pr_body.py waits for `gh pr view` before reporting the lookup as failed (exit 2, the body not judged) rather than as a bad body (exit 1), so the pre-push hook can tell the two apart (#23513). Clamped to at least 1. Range: 1–None. |
 | `AUTOBOT_PUSH_NOTIFICATION_TTL` | notifications | int | `86400` | TTL, in seconds, applied to a web-push notification payload (#6743). Raising it lets a push provider retry delivery over a longer window; lowering it drops a stale, undelivered notification sooner (services/push_notification_service.py). |
+| `AUTOBOT_PYTHON_PROVISION_TIMEOUT` | slm | float | `600.0` | Timeout, in seconds, for the interpreter-provisioning playbook run during a drift resolve. Raising it tolerates a slow install; lowering it fails a stuck one sooner. The timeout message reports this value (autobot-slm-backend/api/code_sync_paths.py, #18056). |
 | `AUTOBOT_RAG_GRAPH_TIMEOUT_SECONDS` | rag | float | `10.0` | Default graph-RAG search deadline in seconds (RAGConfig.graph_timeout_seconds, #18141). |
 | `AUTOBOT_RAG_GRAPH_WEIGHT` | rag | float | `0.3` | Graph-signal weight in the one pre-rerank vector+graph blend (RAGConfig.graph_weight, #18141). Range: 0.0–1.0. |
 | `AUTOBOT_RAG_SCORE_THRESHOLD` | rag | float | `0.3` | Minimum relevance score a knowledge-retrieval result needs to be kept (constants.rag_graph_constants.RAG_SCORE_THRESHOLD, the one default, #19354). Range: 0.0–1.0. |

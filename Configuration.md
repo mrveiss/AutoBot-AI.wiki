@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/37a08bd7319165f56d1ed499b77a3024b98a2215/docs/developer/ENV_VARS.md) at `37a08bd73191`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/8c551f39ab81a72104b4a378a348da432d29b1d5/docs/developer/ENV_VARS.md) at `8c551f39ab81`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -171,6 +171,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_CHAT_REDIS_REACQUIRE_INTERVAL_S` | chat | int | `30` | Seconds a chat handler that found no Redis client (disabled, or down) waits before asking for one again, so the conversation cache comes back without a connect attempt on every request (#23287). Clamped to 1-3600. |
 | `AUTOBOT_CHAT_STALL_ANSWER_MAX_CHARS` | chat_workflow | int | `2000` | Longest answer to a chat stall question that is passed to the model; longer text is truncated (#21022). |
 | `AUTOBOT_CHAT_STALL_ESCALATION` | chat_workflow | str | `'stop'` | What the chat graph does when a turn stalls: stop halts the turn, ask escalates to the human (#21022, #20846); any other value fails config load. |
+| `AUTOBOT_CHAT_TIMEOUT` | chat | int | `120` | Seconds POST /api/chat waits for one whole turn (api/chat.py, #1907). Unset, it follows AUTOBOT_TIMEOUT_LLM_LONG (#23503): the old fixed 30 s cut a local-model turn. |
 | `AUTOBOT_CHAT_TOPIC_GUIDANCE` | chat | bool | false | Append topic guidance (installation, architecture, troubleshooting, API) to the chat system prompt when the message matches a topic keyword (intent_classifier.apply_topic_guidance, called from chat_workflow/llm_handler.py, #21678). Off by default: it changes the prompt of every matching turn. |
 | `AUTOBOT_CHAT_TRACE_OUTPUT_MAX_CHARS` | backend | int | `2000` | Characters of one tool result kept in a chat session trace (session_trace.py, #19963). Range: 1–100000. |
 | `AUTOBOT_CHAT_TRAJECTORY_CAPTURE_CONCURRENCY` | ai | int | `2` | Concurrent trajectory judge calls. Bounded so a burst of turns cannot stampede the LLM. |

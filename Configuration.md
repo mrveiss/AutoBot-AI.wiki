@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/64979af3245258fe3b4d9bcd8e3cfc806861babb/docs/developer/ENV_VARS.md) at `64979af32452`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/7a955e7a9867103dc744270ded24ebfe3b11e2f1/docs/developer/ENV_VARS.md) at `7a955e7a9867`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -740,6 +740,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_SYNC_POST_CMD_TIMEOUT_S` | backend | int | `300` | Seconds a code-sync post-sync command may run before it is abandoned. It covers a dependency install, so the ceiling depends on link speed and wheel availability rather than on anything fixed (services/sync_orchestrator.py, #14275). |
 | `AUTOBOT_SYNC_RESTART_TIMEOUT_S` | slm | int | `60` | Seconds the code-sync orchestrator waits for one `sudo -n systemctl restart` over SSH before recording the restart as failed (autobot-slm-backend/services/post_sync_runner.py, #17455). |
 | `AUTOBOT_SYNC_UNSHALLOW_TIMEOUT_S` | slm | float | `600.0` | Timeout, in seconds, for `git fetch --unshallow` on the builtin updater's `code_source` checkout when it is still a shallow clone (from initial provisioning). Downloads the ENTIRE history the shallow fetch skipped, so it gets a much longer bound than AUTOBOT_SYNC_GIT_TIMEOUT_S -- minutes, not seconds, on a monorepo-sized checkout (autobot-slm-backend/services/git_subprocess.py:ensure_full_history, #16310). |
+| `AUTOBOT_SYSTEM_CONFIG_DIR` | backend | str | `'/etc/autobot'` | Directory of the service env files; the admin file browser refuses it under every root. |
 | `AUTOBOT_TEE_RETENTION_HOURS` | tools | int | `168` | Hours an oversized tool-output tee file is kept on disk before being pruned (#14142). Raising it keeps oversized captured output available longer for later inspection; lowering it prunes it sooner, saving disk (services/tool_output_filter.py). |
 | `AUTOBOT_TELEGRAM_MAX_CONCURRENT_REPLIES` | gateway | int | `4` | Most Telegram replies generated at once in polling ingest mode. Messages in one chat are always answered one at a time, in order; this bounds concurrency across chats. Range: 1–64. |
 | `AUTOBOT_TELEGRAM_MAX_PENDING_REPLIES` | gateway | int | `16` | Most polled Telegram updates held in memory (queued or replying) at once. While full, the poller fetches nothing and each getUpdates asks for at most the room left, so a backlog stays with Telegram and the offset never passes an update that was not queued. Range: 1–1000. |

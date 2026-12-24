@@ -1,4 +1,4 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/abb9ec47c3353363fc5ad8ee1156787462286f81/autobot-frontend/src/types/generated/api.ts) at `abb9ec47c335`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/62f1aa39b391ce7050dd3576d3641e8e2fe6f1b4/autobot-frontend/src/types/generated/api.ts) at `62f1aa39b391`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
 2348 paths, generated from the backend's OpenAPI schema.

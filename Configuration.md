@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/0332f8162370aa0114c356a1700055e827507d53/docs/developer/ENV_VARS.md) at `0332f8162370`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/64979af3245258fe3b4d9bcd8e3cfc806861babb/docs/developer/ENV_VARS.md) at `64979af32452`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -233,6 +233,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_COMPANY_OS_WORKFLOW_PLANNER_APPROVAL_WAIT_SECONDS` | llc | int | `86400` | How long an AI sub-step waits for a person's approval before the timeout transition of the workflow a Workflow Plan converts into is taken, for an approval policy with a wait limit. The plan names the policy, never the number (llc/services/company_os/plan_convert.py, #19936). Range: 1–31536000. |
 | `AUTOBOT_COMPOSE_LEGACY_DB_VARS` | postgres | str | `""` | Set by docker-compose.yml only: the deprecated database variable names the operator still sets, so the SLM can warn about them (#19408). Holds names, never values. |
 | `AUTOBOT_CONFIG_REGISTRY_CACHE_TTL_SECONDS` | redis | float | `60.0` | Seconds the config registry serves a resolved value, and the fact that Redis holds nothing for a key, from process memory before asking Redis again. A change written by another process is visible within this window. Clamped to 0-3600: an hour is the longest a stale config value is tolerable without a restart; 0 disables the cache. Range: 0–3600. |
+| `AUTOBOT_CONFIG_REGISTRY_EPOCH_CHECK_SECONDS` | redis | float | `5.0` | How often a process serving cached config values checks whether an admin cleared the config cache in another process (#22488). Clamped to 1-3600. Range: 1–3600. |
 | `AUTOBOT_CONFIG_REGISTRY_REDIS_ACQUIRE_TIMEOUT_SECONDS` | redis | float | `2.0` | Deadline in seconds for the config registry to acquire its async Redis client. On timeout it falls back to env/registry defaults instead of waiting out connection-pool retry delays. |
 | `AUTOBOT_CONFIG_REGISTRY_REDIS_RETRY_SECONDS` | redis | float | `30.0` | Interval between config-registry attempts to reconnect to Redis after a failure, so a Redis outage does not become a reconnect storm. |
 | `AUTOBOT_CONSTRAINTS_RSYNC_TIMEOUT_S` | slm | float | `30.0` | Timeout, in seconds, for the top-level constraints/ rsync a backend component sync runs before pip so a requirements.txt `-c ../constraints/shared.txt` reference resolves (autobot-slm-backend/api/code_sync_paths.py, #16713). |

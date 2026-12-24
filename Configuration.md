@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/cfec4ae09cb1a6b157efff2b30f0143dbe445710/docs/developer/ENV_VARS.md) at `cfec4ae09cb1`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/7ba8569c6537322d8ddb154546002219fd054b89/docs/developer/ENV_VARS.md) at `7ba8569c6537`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -481,6 +481,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_MAX_FALLBACK_ATTEMPTS` | llm | int | `3` | Maximum model-level fallback attempts the coordinator makes after a quota/rate-limit exhaustion before giving up. Raising it tries more fallback models before failing; lowering it gives up sooner, failing faster but with less fallback coverage (llm_shared/model_fallback_coordinator.py). |
 | `AUTOBOT_MAX_TASK_TYPE_KEYS_PER_TENANT` | agents | int | `64` | Per-tenant cap on distinct task_type keys the pattern learner tracks in Redis, beyond the known-vocabulary allowlist (GH#11534). Raising it tolerates more distinct task types per tenant before capping; lowering it bounds Redis key growth more tightly against a runaway integration (agents/task_pattern_learner.py). |
 | `AUTOBOT_MAX_UNMATCHED_OUTPUT_CHARS` | tools | int | `20000` | Cap on unmatched tool-output characters retained before the filter truncates. Raising it keeps more raw output for unmatched patterns; lowering it truncates sooner, reducing memory/storage per tool call (services/tool_output_filter.py). |
+| `AUTOBOT_MCP_APPROVAL_GRANT_TTL_SECONDS` | security | int | `30` | Seconds the single-use grant for a person-approved MCP bridge call stays valid (services/mcp_approval_grant.py, #23347). Covers one in-process bridge round trip. |
 | `AUTOBOT_MCP_BRIDGE_PROBE_TIMEOUT_S` | backend | float | `3.0` | Seconds one MCP bridge availability or tool probe may take (api/mcp_registry.py). |
 | `AUTOBOT_MCP_BROWSER_RATE_LIMIT` | security | int | `60` | Requests per 60-second window accepted by the browser automation MCP bridge, shared by all workers (#18087). One Redis-backed count across all workers; over it the caller is refused (HTTP 429, or JSON-RPC -32029 on the MCP server). Fails open while Redis is unreachable. |
 | `AUTOBOT_MCP_BROWSER_RATE_WINDOW_S` | agent_tools | int | `60` | Length in seconds of the sliding window that AUTOBOT_MCP_BROWSER_RATE_LIMIT counts requests over (#18087). Out-of-range values fall back to the default. Range: 1–86400. |

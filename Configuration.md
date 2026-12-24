@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/84a2729994ca15f724d982b4c4fc57674228de8d/docs/developer/ENV_VARS.md) at `84a2729994ca`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/cfec4ae09cb1a6b157efff2b30f0143dbe445710/docs/developer/ENV_VARS.md) at `cfec4ae09cb1`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -719,6 +719,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_STT_NO_SPEECH_PROB_THRESHOLD` | voice | float | `0.8` | Decoder no-speech probability at or above which an STT transcript is discarded as a silence hallucination (#13104). Range: 0.0–1.0. |
 | `AUTOBOT_STT_PEAK_WINDOW_MS` | voice | int | `100` | Window in milliseconds over which speech energy is measured. Measuring across the whole buffer averages a short reply into silence (#13104). |
 | `AUTOBOT_STT_SILENCE_RMS_THRESHOLD` | voice | float | `0.005` | Audio RMS below which the waveform is treated as silence, so any STT transcript over it is a hallucination rather than a user turn (#13104). Range: 0.0–1.0. |
+| `AUTOBOT_STUB_TABLE_TIMEOUT` | testing | int | `600` | Seconds the stub-vacuity guard waits for its fresh interpreter to import conftest and dump the stand-in module table (testkit/stub_table.py, #23531). Raise it on a slow CI host. Range: 10–3600. |
 | `AUTOBOT_SUMMARIZER_DEFAULT_MAX_TOKENS` | chat | int | `500` | Output token cap, and the length the prompt asks for, for every conversation summary that names no other (rolling summary, compact hook, overflow protection, /chat/summarize). |
 | `AUTOBOT_SUMMARIZER_INPUT_MAX_CHARS` | chat | int | `24000` | Conversation characters sent to the summariser in one call; longer input is summarised in chunks. A single message longer than this is split across calls, never cut: every character is summarised. |
 | `AUTOBOT_SUMMARIZER_MIN_TOKENS_PER_SECOND` | chat | float | `1.0` | Slowest generation rate, in tokens per second, the background rolling refresh still waits for: its deadline is AUTOBOT_SUMMARIZER_TIMEOUT_SECONDS plus max_tokens / this, and the rolling-summary lock is sized from it. |

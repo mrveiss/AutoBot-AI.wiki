@@ -1,4 +1,4 @@
-> **Generated** from [`docs/architecture/README.md`](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/README.md) at `7e7d09c0707d`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/architecture/README.md`](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/README.md) at `a7d658310d66`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AutoBot Architecture Overview
 
@@ -12,7 +12,7 @@ This document provides a high-level overview of the AutoBot platform architectur
 
 AutoBot is an AI-powered automation platform built on a distributed, role-based architecture.
 It runs in Docker, on a single VM, or across any number of machines an operator scales to —
-see [VM_ROLES.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/VM_ROLES.md) for the role definitions. The system provides:
+see [VM_ROLES.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/VM_ROLES.md) for the role definitions. The system provides:
 
 - **Multi-LLM Chat Interface** - Intelligent conversation with multiple AI models
 - **Knowledge Base** - Vectorized document storage and retrieval
@@ -36,7 +36,7 @@ graph TB
 ```
 
 Example placement for a fully distributed deployment; a co-located deployment runs every
-role on one host instead. See [VM_ROLES.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/VM_ROLES.md).
+role on one host instead. See [VM_ROLES.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/VM_ROLES.md).
 
 ### Service Responsibilities
 
@@ -56,16 +56,16 @@ placed on its own host, in any combination the deployment needs.
 
 ## Architecture Decision Records (ADRs)
 
-Key architectural decisions are documented in ADRs. See [docs/adr/](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/README.md) for the complete index.
+Key architectural decisions are documented in ADRs. See [docs/adr/](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/README.md) for the complete index.
 
 | ADR | Decision | Status |
 |-----|----------|--------|
-| [ADR-001](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/001-distributed-vm-architecture.md) | Distributed VM Architecture (historical, fixed count) | Superseded by ADR-010 |
-| [ADR-002](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/002-redis-database-separation.md) | Redis Database Separation | Accepted |
-| [ADR-003](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/003-npu-integration-strategy.md) | NPU Hardware Acceleration | Accepted |
-| [ADR-004](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/004-chat-workflow-architecture.md) | Chat Workflow Architecture | Accepted |
-| [ADR-005](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/005-single-frontend-mandate.md) | Single Frontend Server | Accepted |
-| [ADR-010](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/adr/010-role-separation-count-agnostic-placement.md) | Role Separation with Count-Agnostic Placement | Accepted |
+| [ADR-001](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/001-distributed-vm-architecture.md) | Distributed VM Architecture (historical, fixed count) | Superseded by ADR-010 |
+| [ADR-002](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/002-redis-database-separation.md) | Redis Database Separation | Accepted |
+| [ADR-003](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/003-npu-integration-strategy.md) | NPU Hardware Acceleration | Accepted |
+| [ADR-004](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/004-chat-workflow-architecture.md) | Chat Workflow Architecture | Accepted |
+| [ADR-005](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/005-single-frontend-mandate.md) | Single Frontend Server | Accepted |
+| [ADR-010](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/adr/010-role-separation-count-agnostic-placement.md) | Role Separation with Count-Agnostic Placement | Accepted |
 
 ---
 
@@ -103,44 +103,44 @@ Key architectural decisions are documented in ADRs. See [docs/adr/](https://gith
 ### Core Architecture
 | Document | Description |
 |----------|-------------|
-| [VM_ROLES.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/VM_ROLES.md) | Role definitions, ports, and count-agnostic placement |
-| [DISTRIBUTED_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/DISTRIBUTED_ARCHITECTURE.md) | Canonical distributed architecture (roles, not a VM count) |
-| [VISUAL_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/VISUAL_ARCHITECTURE.md) | Architecture diagrams |
-| [AGENT_SYSTEM_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/AGENT_SYSTEM_ARCHITECTURE.md) | Agent system design |
+| [VM_ROLES.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/VM_ROLES.md) | Role definitions, ports, and count-agnostic placement |
+| [DISTRIBUTED_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/DISTRIBUTED_ARCHITECTURE.md) | Canonical distributed architecture (roles, not a VM count) |
+| [VISUAL_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/VISUAL_ARCHITECTURE.md) | Architecture diagrams |
+| [AGENT_SYSTEM_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/AGENT_SYSTEM_ARCHITECTURE.md) | Agent system design |
 
 ### Data Layer
 | Document | Description |
 |----------|-------------|
-| [REDIS_SERVICE_MANAGEMENT_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/REDIS_SERVICE_MANAGEMENT_ARCHITECTURE.md) | Redis management |
-| [AUTOBOT_MEMORY_GRAPH_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/AUTOBOT_MEMORY_GRAPH_ARCHITECTURE.md) | Memory graph system |
-| [VECTOR_STORE_MIGRATION.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/VECTOR_STORE_MIGRATION.md) | Vector store design |
+| [REDIS_SERVICE_MANAGEMENT_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/REDIS_SERVICE_MANAGEMENT_ARCHITECTURE.md) | Redis management |
+| [AUTOBOT_MEMORY_GRAPH_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/AUTOBOT_MEMORY_GRAPH_ARCHITECTURE.md) | Memory graph system |
+| [VECTOR_STORE_MIGRATION.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/VECTOR_STORE_MIGRATION.md) | Vector store design |
 
 ### Auth & Security
 | Document | Description |
 |----------|-------------|
-| [auth.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/auth.md) | Authentication and RBAC architecture |
-| [SECURITY_ASSESSMENT_WORKFLOW.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/SECURITY_ASSESSMENT_WORKFLOW.md) | Security assessment workflow |
+| [auth.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/auth.md) | Authentication and RBAC architecture |
+| [SECURITY_ASSESSMENT_WORKFLOW.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/SECURITY_ASSESSMENT_WORKFLOW.md) | Security assessment workflow |
 
 ### Features
 | Document | Description |
 |----------|-------------|
-| [TERMINAL_ARCHITECTURE_DISTRIBUTED.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/TERMINAL_ARCHITECTURE_DISTRIBUTED.md) | Terminal integration |
-| [LONG_RUNNING_OPERATIONS_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/LONG_RUNNING_OPERATIONS_ARCHITECTURE.md) | Long-running tasks |
+| [TERMINAL_ARCHITECTURE_DISTRIBUTED.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/TERMINAL_ARCHITECTURE_DISTRIBUTED.md) | Terminal integration |
+| [LONG_RUNNING_OPERATIONS_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/LONG_RUNNING_OPERATIONS_ARCHITECTURE.md) | Long-running tasks |
 
 ### Code Analysis
 | Document | Description |
 |----------|-------------|
-| [INDEX.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/INDEX.md) | Code vectorization index |
-| [CODE_VECTORIZATION_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/CODE_VECTORIZATION_ARCHITECTURE.md) | Vectorization system |
-| [CODE_VECTORIZATION_DATA_FLOWS.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/CODE_VECTORIZATION_DATA_FLOWS.md) | Data flow diagrams |
+| [INDEX.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/INDEX.md) | Code vectorization index |
+| [CODE_VECTORIZATION_ARCHITECTURE.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/CODE_VECTORIZATION_ARCHITECTURE.md) | Vectorization system |
+| [CODE_VECTORIZATION_DATA_FLOWS.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/CODE_VECTORIZATION_DATA_FLOWS.md) | Data flow diagrams |
 
 ### Infrastructure
 | Document | Description |
 |----------|-------------|
-| [NPU_WORKER_ARCHITECTURE.json](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/NPU_WORKER_ARCHITECTURE.json) | NPU worker design |
-| [Docker_Architecture_Documentation.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/Docker_Architecture_Documentation.md) | Docker setup |
-| [Kubernetes_Migration_Strategy.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/planning/Kubernetes_Migration_Strategy.md) | K8s future plans |
-| [Scaling_Roadmap_and_Architecture_Evolution.md](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/architecture/Scaling_Roadmap_and_Architecture_Evolution.md) | Scaling strategy |
+| [NPU_WORKER_ARCHITECTURE.json](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/NPU_WORKER_ARCHITECTURE.json) | NPU worker design |
+| [Docker_Architecture_Documentation.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/Docker_Architecture_Documentation.md) | Docker setup |
+| [Kubernetes_Migration_Strategy.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/planning/Kubernetes_Migration_Strategy.md) | K8s future plans |
+| [Scaling_Roadmap_and_Architecture_Evolution.md](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/architecture/Scaling_Roadmap_and_Architecture_Evolution.md) | Scaling strategy |
 
 ---
 
@@ -182,10 +182,10 @@ curl http://<aiml-ip>:8080/api/tags
 
 ## Related Documentation
 
-- [API Documentation](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/api/COMPREHENSIVE_API_DOCUMENTATION.md)
-- [Developer Setup](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/developer/DEVELOPER_SETUP.md)
-- [System State](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/system-state.md)
-- [Glossary](https://github.com/mrveiss/AutoBot-AI/blob/7e7d09c0707d5ce9a1b76395cdb9883eb4b79c54/docs/GLOSSARY.md)
+- [API Documentation](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/api/COMPREHENSIVE_API_DOCUMENTATION.md)
+- [Developer Setup](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/developer/DEVELOPER_SETUP.md)
+- [System State](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/system-state.md)
+- [Glossary](https://github.com/mrveiss/AutoBot-AI/blob/a7d658310d66d8a4c61ce2e0e19fd0c4d7592682/docs/GLOSSARY.md)
 
 ---
 

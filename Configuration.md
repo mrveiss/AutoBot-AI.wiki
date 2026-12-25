@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/8ea39996aec59767a8f010f19790cac1f8a1c250/docs/developer/ENV_VARS.md) at `8ea39996aec5`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/8cb8a0bccdf2874c23705b8453ebb5624e6d8269/docs/developer/ENV_VARS.md) at `8cb8a0bccdf2`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -797,8 +797,11 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_TRANSCRIBER_LANGUAGE_ID_MIN_CONFIDENCE` | voice | float | `0.5` | Lowest probability at which the language Whisper hears in an upload's first 30 s is used to route it. Below it, a language token in the filename decides; with none, Whisper transcribes with no language hint and detects the language itself (voice_processing/language_detection.py, #22302). Range: 0.0–1.0. |
 | `AUTOBOT_TRANSCRIBER_PROGRESS_MAX_S` | voice | float | `3600.0` | Maximum seconds a transcriber recording progress SSE stream stays open. Range: 1.0–86400.0. |
 | `AUTOBOT_TRANSCRIBER_PROGRESS_POLL_S` | voice | float | `1.0` | Seconds between status polls on the transcriber recording progress SSE stream. Range: 0.1–60.0. |
+| `AUTOBOT_TRANSCRIBER_RECORDED_MODEL` | voice | str | `""` | Speech model for recorded files, one of ssot_hf_models.RECORDED_SPEECH_MODELS; empty: the live-speech model. Live speech is not affected (#23664). |
+| `AUTOBOT_TRANSCRIBER_RECORDED_MODEL_MIN_FREE_MB` | voice | int | `0` | Free memory required before loading the recorded-file model; 0: the model's own estimate (#23664). Range: 0–1000000. |
 | `AUTOBOT_TRANSCRIBER_STORE_HOLD_RETRY_SECONDS` | voice | float | `0.1` | Pause between non-blocking attempts at the shared hold on the transcriber store (#23538). Range: 0.01–10.0. |
 | `AUTOBOT_TRANSCRIBER_STORE_HOLD_WAIT_SECONDS` | voice | float | `30.0` | Seconds a process waits for a backend that is swapping the transcriber store before it gives up opening the database with an error (transcriber/store_startup.py hold_store_shared, #23538). Range: 0.1–3600.0. |
+| `AUTOBOT_TRANSCRIBER_WORD_TIMES` | voice | bool | true | Ask the local engine for word times on recorded files (#23662). |
 | `AUTOBOT_TRANSCRIPT_ANALYSIS_MAX_TOKENS` | ai | int | `4096` | Output-token budget for one transcript analysis: the transcripts analysis WebSocket and the transcriber ai/ask route (transcriber/ai/prompts.py, #16924). Set explicitly because LLMService.stream() otherwise applies the general task default of 1024, which cut long summaries and protocols off mid-answer. Range: 256–32768. |
 | `AUTOBOT_TRANSCRIPT_EVENT_OVERHEAD_BYTES` | memory | int | `1024` | Bytes charged per retained event, on top of its source bytes, against AUTOBOT_TRANSCRIPT_MAX_RETAINED_BYTES (services/execution/transcript_normalizer.py, #11137). |
 | `AUTOBOT_TRANSCRIPT_MAX_DECOMPRESSED_BYTES` | memory | int | `1073741824` | Most decompressed bytes read from one transcript or history file before the read stops and reports itself truncated (services/execution/transcript_normalizer.py, #11137). |
@@ -863,8 +866,15 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_WEBSOCKIFY_SEARCH_PATH` | backend | str | `'/usr/bin:/usr/local/bin'` | Directories searched for the websockify binary when it is not on PATH (#22146). |
 | `AUTOBOT_WEB_SEARCH_MAX_RESULTS` | backend | int | `5` | How many results web_search returns when the model sets no max_pages (#23512). |
 | `AUTOBOT_WEB_SEARCH_RESULTS_MAX_CHARS` | backend | int | `3000` | Cap on the content of one web_search result block handed to the model and shown in the chat (#23512). Whitespace runs are collapsed first, so the cap counts content, not layout padding. |
+| `AUTOBOT_WHISPER_BUDGET_BASE_SECONDS` | voice | float | `600.0` | The fixed part of one inference's time budget; past it the engine counts as hung (#23121). Range: 0.01–86400.0. |
+| `AUTOBOT_WHISPER_BUDGET_MAX_SECONDS` | voice | float | `172800.0` | The longest budget any one inference gets, whatever length its file claims; raise it for very long recordings on a slow computer (#23121). Range: 0.01–2592000.0. |
+| `AUTOBOT_WHISPER_BUDGET_PER_AUDIO_SECOND` | voice | float | `10.0` | Seconds added to the inference budget per second of audio, generous for a slow CPU (#23121). Range: 0.01–86400.0. |
+| `AUTOBOT_WHISPER_BUDGET_UNKNOWN_SECONDS` | voice | float | `14400.0` | The inference budget when neither length nor file size can be read (#23121). Range: 0.01–86400.0. |
+| `AUTOBOT_WHISPER_CONTAINER_MIN_BITS_PER_SECOND` | voice | float | `16000.0` | Lowest bit rate a compressed file is assumed to have: its size over this is the audio length its inference budget is taken from (#23121). Range: 500.0–10000000.0. |
 | `AUTOBOT_WHISPER_DEVICE` | voice | str | `'auto'` | Where the shared Whisper pipeline runs: 'auto' (default; CUDA with float16 when available, else CPU fp32) or 'cpu' (always CPU fp32). Any other value logs a warning and uses cpu. Used by both /voice/transcribe and the multimodal audio path (media/audio/pipeline.py). |
 | `AUTOBOT_WHISPER_LOAD_RETRY_SECONDS` | voice | float | `60.0` | How long the shared Whisper loader waits after a FAILED model load before trying again. A transient failure no longer disables local transcription for the life of the process; an integrity failure is never retried (media/audio/pipeline.py). |
+| `AUTOBOT_WORD_SEGMENT_MAX_GAP_SECONDS` | voice | float | `1.0` | A pause longer than this ends a segment built from word times (#23662). Range: 0.1–60.0. |
+| `AUTOBOT_WORD_SEGMENT_MAX_SECONDS` | voice | float | `15.0` | Longest segment built from word times (#23662). Range: 1.0–600.0. |
 | `AUTOBOT_WORKER_LOOP_RUN_TIMEOUT` | celery | float | `3600.0` | Seconds run_on_loop waits for a coroutine on the worker loop before cancelling it and raising. Range: 0.1–86400.0. |
 | `AUTOBOT_WORKER_LOOP_SHUTDOWN_TIMEOUT` | celery | float | `15.0` | Seconds the worker shutdown hook gives engine/Redis disposal before stopping the loop anyway. Range: 0.1–300.0. |
 | `AUTOBOT_WORKER_LOOP_START_TIMEOUT` | celery | float | `10.0` | Seconds to wait for a Celery worker's persistent event loop thread to report running. Range: 0.1–120.0. |

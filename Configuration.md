@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/ceb2fc60f855c6f25be2811390928d5d74f174fd/docs/developer/ENV_VARS.md) at `ceb2fc60f855`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/a0290e88ad06c402acbe1a8c0af10970557fedac/docs/developer/ENV_VARS.md) at `a0290e88ad06`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -768,6 +768,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_TEST_NODE_UV_VERSION` | testing | str | `'0.9.0'` | Version of uv that --provision installs from PyPI on the node when the base has no Python at the floor. |
 | `AUTOBOT_TEST_NODE_WORKERS` | testing | int | `2` | pytest-xdist workers per remote job (-n). Default 2, measured: one job took 104 s at 1 worker, 89 s at 2, 114 s at 4 and 136 s at 8, so more workers add load without finishing sooner. Range: 1–12. |
 | `AUTOBOT_TEST_STALL_SECONDS` | testing | float | `120.0` | Seconds a CPU-bound test subprocess may go without consuming ANY CPU time before repo_tests._hang_guard declares it hung and kills it. Progress, not wall-clock: a process that is merely slow because the host is loaded keeps accruing CPU time and is never killed, which a fixed `subprocess.run(timeout=N)` cannot tell apart from a hang (#21862, #21910). Range: 5.0–3600.0. |
+| `AUTOBOT_TEST_TOKEN` | testing | str | `""` | Login token a live test sends as its bearer credential (#23767): the `token` that POST /api/auth/login returns. Tests that need it skip while it is unset. Set it for one run in the shell; never store it in an env file. |
 | `AUTOBOT_THIRD_PARTY_FAST_PATHS_ENABLED` | web_research | bool | false | Default for the admin opt-in that lets web fetch, link ingestion and content reach send URLs and search queries to a third-party reader or search service (#21850). Off by default: nothing leaves unasked. The saved web research setting overrides it (config.feature.third_party_fast_paths_enabled). |
 | `AUTOBOT_THIRD_PARTY_READER_BASE_URL` | web_research | str | `'https://r.jina.ai/'` | Base URL of the third-party reader service: GET <base><page url> returns the page as markdown. Used only when the third-party fast paths are enabled (config.feature.third_party_reader_base_url, #21850). |
 | `AUTOBOT_THIRD_PARTY_SEARCH_BASE_URL` | web_research | str | `'https://s.jina.ai/'` | Base URL of the third-party search service: GET <base><url-encoded query> returns search results. Used only when the third-party fast paths are enabled (config.feature.third_party_search_base_url, #21850). |

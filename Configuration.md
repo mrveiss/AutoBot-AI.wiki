@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/c4eecc6368be2ab4de5e6d2321e2ab01c6e3568b/docs/developer/ENV_VARS.md) at `c4eecc6368be`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/31d4d3cefeac0264da939ae0ce05ad7d72efaed9/docs/developer/ENV_VARS.md) at `31d4d3cefeac`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -795,13 +795,28 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_TRAJECTORY_USER_SCOPED` | ai | bool | true | Scope trajectory retrieval by user as well as tenant. tenant_id alone is insufficient in single-company deployments where org_id is empty or identical for everyone (#11089). |
 | `AUTOBOT_TRANSCRIBER_DB_PATH` | voice | str | `""` | SQLite database backing the transcriber, opened by both the backend and the Celery pipeline (transcriber/upload_security.py transcriber_db_path). Relative to the SSOT base_dir unless absolute; empty: transcriber.db in the transcriber data directory (#23454). |
 | `AUTOBOT_TRANSCRIBER_DEFAULT_LANGUAGE` | voice | str | `'en'` | Language an upload is transcribed in when its audio cannot be heard for language identification (Whisper not loadable, unreadable audio) and its filename names none (#22302). |
+| `AUTOBOT_TRANSCRIBER_HEARTBEAT_SECONDS` | voice | float | `30.0` | How often a running transcription says it is alive (#23666). Range: 1.0–3600.0. |
 | `AUTOBOT_TRANSCRIBER_LANGUAGE_ID_MIN_CONFIDENCE` | voice | float | `0.5` | Lowest probability at which the language Whisper hears in an upload's first 30 s is used to route it. Below it, a language token in the filename decides; with none, Whisper transcribes with no language hint and detects the language itself (voice_processing/language_detection.py, #22302). Range: 0.0–1.0. |
+| `AUTOBOT_TRANSCRIBER_MEDIA_RANGE_MAX_BYTES` | voice | int | `4194304` | Most bytes one ranged media request returns; a player asks for the rest (#23668). Range: 65536–67108864. |
+| `AUTOBOT_TRANSCRIBER_MEDIA_TICKET_SECONDS` | voice | int | `300` | How long one playback ticket lasts; the player renews it halfway (#23668). Range: 30–3600. |
+| `AUTOBOT_TRANSCRIBER_NAME_MIN_CONFIDENCE` | voice | float | `0.5` | Lowest share of the evidence at which a speaker-name suggestion is offered (#23672). Range: 0.0–1.0. |
+| `AUTOBOT_TRANSCRIBER_NAME_TAIL_WORDS` | voice | int | `10` | How many words at the end of a turn are searched for the name of the next speaker (#23672). Range: 1–100. |
+| `AUTOBOT_TRANSCRIBER_OVERLAP_MIN_SECONDS` | voice | float | `0.25` | Seconds of simultaneous speech from which a segment is marked as overlapping (#23662). Range: 0.0–30.0. |
+| `AUTOBOT_TRANSCRIBER_PENDING_STUCK_SECONDS` | voice | float | `900.0` | A queued recording not picked up after this long may be queued again (#23666). Range: 1.0–86400.0. |
 | `AUTOBOT_TRANSCRIBER_PROGRESS_MAX_S` | voice | float | `3600.0` | Maximum seconds a transcriber recording progress SSE stream stays open. Range: 1.0–86400.0. |
 | `AUTOBOT_TRANSCRIBER_PROGRESS_POLL_S` | voice | float | `1.0` | Seconds between status polls on the transcriber recording progress SSE stream. Range: 0.1–60.0. |
 | `AUTOBOT_TRANSCRIBER_RECORDED_MODEL` | voice | str | `""` | Speech model for recorded files, one of ssot_hf_models.RECORDED_SPEECH_MODELS; empty: the live-speech model. Live speech is not affected (#23664). |
 | `AUTOBOT_TRANSCRIBER_RECORDED_MODEL_MIN_FREE_MB` | voice | int | `0` | Free memory required before loading the recorded-file model; 0: the model's own estimate (#23664). Range: 0–1000000. |
+| `AUTOBOT_TRANSCRIBER_SEGMENTATION` | voice | str | `'per_turn'` | How a recording with separated speakers is transcribed: per_turn (each speaker turn on its own) or whole_file (the whole file once, cut at speaker changes where word times exist) (#23662). |
+| `AUTOBOT_TRANSCRIBER_SHORT_TURN_SECONDS` | voice | float | `2.0` | A speaker turn shorter than this never decides a language: it takes the speaker's from longer turns, else the recording's (#23663). Range: 0.0–30.0. |
+| `AUTOBOT_TRANSCRIBER_STALE_AFTER_SECONDS` | voice | float | `900.0` | A processing recording silent for this long counts as abandoned and may be run again (#23666). Range: 60.0–86400.0. |
 | `AUTOBOT_TRANSCRIBER_STORE_HOLD_RETRY_SECONDS` | voice | float | `0.1` | Pause between non-blocking attempts at the shared hold on the transcriber store (#23538). Range: 0.01–10.0. |
 | `AUTOBOT_TRANSCRIBER_STORE_HOLD_WAIT_SECONDS` | voice | float | `30.0` | Seconds a process waits for a backend that is swapping the transcriber store before it gives up opening the database with an error (transcriber/store_startup.py hold_store_shared, #23538). Range: 0.1–3600.0. |
+| `AUTOBOT_TRANSCRIBER_TURN_JOIN_GAP_SECONDS` | voice | float | `1.0` | Neighbouring turns of one speaker closer than this are transcribed as one (#23662). Range: 0.0–30.0. |
+| `AUTOBOT_TRANSCRIBER_TURN_LANGUAGES` | voice | str | `""` | Comma-separated language codes a speaker turn may be decided as; empty: any language the model knows (#23663). |
+| `AUTOBOT_TRANSCRIBER_TURN_LANGUAGE_TRIES` | voice | int | `2` | How many likely languages are transcribed and compared when a turn's language is doubtful (#23663). Range: 1–5. |
+| `AUTOBOT_TRANSCRIBER_TURN_MAX_SECONDS` | voice | float | `30.0` | Joining turns never makes a block longer than this (#23662). Range: 5.0–600.0. |
+| `AUTOBOT_TRANSCRIBER_VIDEO_PROBE_SECONDS` | transcriber | float | `10.0` | Longest a request waits to learn whether a recording has a picture (#23668). Range: 0.1–120.0. |
 | `AUTOBOT_TRANSCRIBER_WORD_TIMES` | voice | bool | true | Ask the local engine for word times on recorded files (#23662). |
 | `AUTOBOT_TRANSCRIPT_ANALYSIS_MAX_TOKENS` | ai | int | `4096` | Output-token budget for one transcript analysis: the transcripts analysis WebSocket and the transcriber ai/ask route (transcriber/ai/prompts.py, #16924). Set explicitly because LLMService.stream() otherwise applies the general task default of 1024, which cut long summaries and protocols off mid-answer. Range: 256–32768. |
 | `AUTOBOT_TRANSCRIPT_EVENT_OVERHEAD_BYTES` | memory | int | `1024` | Bytes charged per retained event, on top of its source bytes, against AUTOBOT_TRANSCRIPT_MAX_RETAINED_BYTES (services/execution/transcript_normalizer.py, #11137). |
@@ -809,6 +824,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_TRANSCRIPT_MAX_EVENTS` | memory | int | `1000000` | Most events (or history entries) returned from one file before the read stops and reports itself truncated (services/execution/transcript_normalizer.py, #11137). |
 | `AUTOBOT_TRANSCRIPT_MAX_LINE_BYTES` | memory | int | `16777216` | Longest single line a transcript or history read will load; a longer line stops the file and reports it truncated (services/execution/transcript_normalizer.py, #11137). |
 | `AUTOBOT_TRANSCRIPT_MAX_RETAINED_BYTES` | memory | int | `268435456` | Most source-line bytes behind the events or entries one transcript or history read retains; over it the read stops and reports itself truncated (services/execution/transcript_normalizer.py, #11137). |
+| `AUTOBOT_TRANSCRIPT_PART_CHARS` | voice | int | `30000` | Characters of transcript sent to the model in one call. A longer transcript is analysed in parts of this size and the results are then combined (#23676). Range: 2000–1000000. |
 | `AUTOBOT_TRIGGER_SECRET_AUDIT_REJECTION_DAYS` | orchestrator | float | `30.0` | Days a rejected plaintext-webhook-secret proposal keeps suppressing a new proposal for the same (or a subset of its) trigger ids (#19759), so a human's rejection is not refiled on every audit run. Floored at 1 day. |
 | `AUTOBOT_TRIGGER_SECRET_AUDIT_SCHEDULE` | orchestrator | str | `'25 3 * * *'` | 5-field cron ('m h dom mon dow') for the audit that proposes a human review of webhook trigger secrets still stored in plaintext (#19759). It files at most one pending approval per set of trigger ids and rewrites nothing. Default daily at 03:25 UTC. A malformed value falls back to the daily 03:00 UTC schedule with a warning. |
 | `AUTOBOT_TRUSTED_PROXIES` | network | str | `""` | Comma-separated list of trusted reverse-proxy IP addresses or CIDR ranges for X-Forwarded-For header trust. |

@@ -1,7 +1,7 @@
-> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/c4eecc6368be2ab4de5e6d2321e2ab01c6e3568b/autobot-frontend/src/types/generated/api.ts) at `c4eecc6368be`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`autobot-frontend/src/types/generated/api.ts`](https://github.com/mrveiss/AutoBot-AI/blob/31d4d3cefeac0264da939ae0ce05ad7d72efaed9/autobot-frontend/src/types/generated/api.ts) at `31d4d3cefeac`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # API
-2349 paths, generated from the backend's OpenAPI schema.
+2363 paths, generated from the backend's OpenAPI schema.
 
 ## /api/a2a
 
@@ -2636,24 +2636,38 @@
 
 ## /api/transcriber
 
+- `/api/transcriber/media-tickets`
 - `/api/transcriber/notes/{note_id}`
+- `/api/transcriber/project-speakers/{person_id}`
 - `/api/transcriber/projects`
 - `/api/transcriber/projects/{project_id}`
 - `/api/transcriber/projects/{project_id}/recordings`
+- `/api/transcriber/projects/{project_id}/speakers`
 - `/api/transcriber/providers`
 - `/api/transcriber/recordings/{recording_id}`
 - `/api/transcriber/recordings/{recording_id}/ai/ask`
+- `/api/transcriber/recordings/{recording_id}/ai/results`
 - `/api/transcriber/recordings/{recording_id}/audio/chunks`
 - `/api/transcriber/recordings/{recording_id}/audio/waveform`
+- `/api/transcriber/recordings/{recording_id}/cancel-queued`
 - `/api/transcriber/recordings/{recording_id}/export`
 - `/api/transcriber/recordings/{recording_id}/kb/push`
 - `/api/transcriber/recordings/{recording_id}/kb/status`
+- `/api/transcriber/recordings/{recording_id}/media-ticket`
 - `/api/transcriber/recordings/{recording_id}/progress`
+- `/api/transcriber/recordings/{recording_id}/rerun`
+- `/api/transcriber/recordings/{recording_id}/speaker-suggestions`
 - `/api/transcriber/recordings/{recording_id}/transcript`
+- `/api/transcriber/recordings/{recording_id}/versions`
+- `/api/transcriber/recordings/{recording_id}/versions/{version}/restore`
+- `/api/transcriber/segments/join`
 - `/api/transcriber/segments/{segment_id}`
 - `/api/transcriber/segments/{segment_id}/notes`
+- `/api/transcriber/segments/{segment_id}/speaker`
+- `/api/transcriber/segments/{segment_id}/split`
 - `/api/transcriber/speakers/merge`
 - `/api/transcriber/speakers/{speaker_id}`
+- `/api/transcriber/speakers/{speaker_id}/link`
 
 ## /api/transcripts
 

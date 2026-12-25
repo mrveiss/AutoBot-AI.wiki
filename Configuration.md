@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/5f0dafb881e2573087d9e17ba129006636a2617b/docs/developer/ENV_VARS.md) at `5f0dafb881e2`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/e6215482a4e9496575a2aa83440d93a3de59ac67/docs/developer/ENV_VARS.md) at `e6215482a4e9`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -721,6 +721,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_SOURCE_GRAPH_PURGE_TIMEOUT_SECONDS` | backend | float | `20.0` | Seconds the code-graph purge of a deleted code source may take before it is abandoned and the removal is proposed for approval instead. |
 | `AUTOBOT_SQLITE_CACHE_SIZE` | backend | int | `-64000` | The cache_size setting for every SQLite connection (autobot_shared/sqlite_connection.py). Negative is KiB of memory (-64000 is about 64 MB whatever the page size); positive is a page count. Range: -4194304–4194304. |
 | `AUTOBOT_SQLITE_JOURNAL_MODE` | backend | str | `'WAL'` | The journal_mode setting for SQLite connections: DELETE, TRUNCATE, PERSIST, MEMORY, WAL or OFF. |
+| `AUTOBOT_SQLITE_JOURNAL_RETRY_MS` | backend | int | `2000` | How long, in milliseconds, a SQLite connection retries its journal_mode statement when another connection holds the database; 0 tries once. SQLite can refuse that statement without waiting (#23871). Range: 0–60000. |
 | `AUTOBOT_SQLITE_MMAP_SIZE` | backend | int | `268435456` | The mmap_size setting in bytes for every SQLite connection; 0 disables memory-mapped I/O. Range: 0–2147483648. |
 | `AUTOBOT_SQLITE_SYNCHRONOUS` | backend | str | `'NORMAL'` | The synchronous setting for every SQLite connection. One of OFF, NORMAL, FULL, EXTRA. |
 | `AUTOBOT_SQLITE_TEMP_STORE` | backend | str | `'MEMORY'` | The temp_store setting for every SQLite connection. One of DEFAULT, FILE, MEMORY. |

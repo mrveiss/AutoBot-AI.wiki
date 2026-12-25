@@ -1,4 +1,4 @@
-> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/48485a01f59b1436385e09478da7638e0d1966f4/docs/developer/ENV_VARS.md) at `48485a01f59b`. Edit the source, not this page -- the next merge to main overwrites any change here.
+> **Generated** from [`docs/developer/ENV_VARS.md`](https://github.com/mrveiss/AutoBot-AI/blob/9a401f2ed275efdabb2eec7541f066e755709af6/docs/developer/ENV_VARS.md) at `9a401f2ed275`. Edit the source, not this page -- the next merge to main overwrites any change here.
 
 # AUTOBOT_* Environment Variables
 
@@ -178,8 +178,9 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_CHAT_TRACE_OUTPUT_MAX_CHARS` | backend | int | `2000` | Characters of one tool result kept in a chat session trace (session_trace.py, #19963). Range: 1–100000. |
 | `AUTOBOT_CHAT_TRAJECTORY_CAPTURE_CONCURRENCY` | ai | int | `2` | Concurrent trajectory judge calls. Bounded so a burst of turns cannot stampede the LLM. |
 | `AUTOBOT_CHAT_TRAJECTORY_CONTEXT` | ai | bool | true | Search past trajectories before answering. Defaults on because the search is one vector query; capture is gated separately since it spends a judge call. |
+| `AUTOBOT_CHAT_TRAJECTORY_TASK_CHARS` | ai | int | `1000` | Characters of each past task kept in the pre-answer trajectory block, clamped to 100-4000. It bounds the content firewall's scan, which the search timeout cannot interrupt (#23812). |
 | `AUTOBOT_CHAT_TRAJECTORY_TIMEOUT_S` | ai | float | `0.15` | Seconds the pre-answer trajectory search may take. It rides the response hot path, so a cold or slow collection must never delay first token. |
-| `AUTOBOT_CHAT_TRAJECTORY_TOP_K` | ai | int | `3` | How many past trajectories the pre-answer search retrieves. |
+| `AUTOBOT_CHAT_TRAJECTORY_TOP_K` | ai | int | `3` | How many past trajectories the pre-answer search retrieves, clamped to 1-10. |
 | `AUTOBOT_CHAT_TURN_CANCEL_ACK_TIMEOUT_SECONDS` | backend | float | `5.0` | How long a chat turn-cancel request waits for the other backend workers that were listening to confirm they stopped their turn (chat_workflow/turn_cancel_bus.py, #18448). A worker that does not answer in time makes the response report 'unconfirmed' rather than a false 'no_active_turn'. Must be positive and finite. |
 | `AUTOBOT_CHAT_TURN_QUEUE_MAX` | events | int | `2000` | Messages buffered between a chat turn and its SSE consumer. Progress messages are dropped oldest-first at the bound; content is never dropped (#23256). Range: 1–1000000. |
 | `AUTOBOT_CHAT_TURN_TIMEOUT_SECONDS` | backend | float | `1800.0` | Total wall-clock budget for one LangGraph chat turn, across every LLM call and tool step in it (chat_workflow/turn_control.py, #17273). A turn that exceeds it is cancelled, its checkpoint dropped, and the client told the model took too long. A turn parked on a command-approval interrupt has returned, so the wait for a human is not counted against it. |
@@ -792,7 +793,7 @@ Unknown `AUTOBOT_*` keys in `.env` are refused at backend startup on and after 2
 | `AUTOBOT_TRAJECTORY_OUTCOME_SUCCESS_MIN` | ai | float | `0.7` | Reward at or above which a trajectory outcome is 'success'. The canonical threshold, so callers stop re-deriving it inline (#11280). |
 | `AUTOBOT_TRAJECTORY_PRUNE_MAX_AGE_DAYS` | ai | int | `30` | Age in days beyond which a low-reward trajectory is eligible for pruning (#11263). |
 | `AUTOBOT_TRAJECTORY_PRUNE_REWARD_FLOOR` | ai | float | `0.4` | Reward below which an aged trajectory is pruned. Stale low-reward failures are noise that costs retrieval precision (#11263). |
-| `AUTOBOT_TRAJECTORY_USER_SCOPED` | ai | bool | true | Scope trajectory retrieval by user as well as tenant. tenant_id alone is insufficient in single-company deployments where org_id is empty or identical for everyone (#11089). |
+| `AUTOBOT_TRAJECTORY_USER_SCOPED` | ai | bool | true | Scope trajectory retrieval by user as well as tenant. tenant_id alone is insufficient in single-company deployments where org_id is empty or identical for everyone (#11089). On, a search needs a user id. Off (shared organisation learning), it needs a tenant id instead and returns nothing without one (#23812). |
 | `AUTOBOT_TRANSCRIBER_DB_PATH` | voice | str | `""` | SQLite database backing the transcriber, opened by both the backend and the Celery pipeline (transcriber/upload_security.py transcriber_db_path). Relative to the SSOT base_dir unless absolute; empty: transcriber.db in the transcriber data directory (#23454). |
 | `AUTOBOT_TRANSCRIBER_DEFAULT_LANGUAGE` | voice | str | `'en'` | Language an upload is transcribed in when its audio cannot be heard for language identification (Whisper not loadable, unreadable audio) and its filename names none (#22302). |
 | `AUTOBOT_TRANSCRIBER_HEARTBEAT_SECONDS` | voice | float | `30.0` | How often a running transcription says it is alive (#23666). Range: 1.0–3600.0. |
